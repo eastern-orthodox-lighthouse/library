@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>منارة الشرق الأرثوذكسية | المكتبة الرقمية</title>
+  <title>قسم التراتيل | منارة الشرق الأرثوذكسية</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M32 10V54M16 26H48' stroke='%23d4af37' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
       --surface-2: #18253d;
       --border: #2a3c5e;
       --text: #f1f5f9;
-      --muted: #9fb0c8;
+      --muted: #b3c2d6;
       --gold: #d4af37;
       --gold-soft: rgba(212, 175, 55, 0.14);
     }
@@ -25,121 +25,68 @@
 
     body {
       margin: 0;
+      min-height: 100vh;
       font-family: "Cairo", sans-serif;
       background:
         radial-gradient(circle at top, rgba(212, 175, 55, 0.12), transparent 45%),
         linear-gradient(180deg, #09152b 0%, var(--bg) 55%, #070d18 100%);
       color: var(--text);
-      line-height: 1.7;
-      overflow-x: hidden;
+      line-height: 1.75;
     }
 
-    .container { width: min(1120px, 92%); margin: 0 auto; }
+    .container { width: min(1040px, 92%); margin: 0 auto; padding: 28px 0 60px; }
 
-    .prayer-banner {
-      background: linear-gradient(90deg, rgba(212, 175, 55, 0.12), rgba(24, 52, 98, 0.45), rgba(212, 175, 55, 0.12));
-      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
-      padding: 8px 14px;
-      text-align: center;
-      font-size: 0.9rem;
-      color: #f6e29c;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(9, 18, 34, 0.88);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .header-inner {
+    .top-bar {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
       flex-wrap: wrap;
     }
 
-    .brand {
+    .back-btn {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-family: "Amiri", serif;
-      font-size: 1.35rem;
-      color: var(--gold);
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    .brand-cross {
-      width: 18px;
-      height: 24px;
-      color: var(--gold);
-      flex-shrink: 0;
-      filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.35));
-    }
-
-    .brand-cross svg, .hero-cross svg { width: 100%; height: 100%; display: block; }
-
-    nav { display: flex; gap: 10px; flex-wrap: wrap; }
-
-    nav a {
+      gap: 6px;
       color: var(--text);
       text-decoration: none;
       font-size: 0.92rem;
-      padding: 6px 12px;
+      padding: 8px 16px;
       border-radius: 999px;
-      border: 1px solid transparent;
+      background: var(--surface);
+      border: 1px solid var(--border);
       transition: 0.2s ease;
     }
 
-    nav a:hover {
-      border-color: var(--border);
-      background: var(--surface);
+    .back-btn:hover {
       color: var(--gold);
-    }
-
-    .hero {
-      text-align: center;
-      padding: 56px 20px 44px;
-      margin: 28px 0 36px;
-      border-radius: 22px;
-      background: linear-gradient(180deg, rgba(24, 52, 98, 0.55), rgba(17, 27, 46, 0.85));
-      border: 1px solid var(--border);
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 4px 14px;
-      border-radius: 999px;
+      border-color: var(--gold);
       background: var(--gold-soft);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      color: var(--gold);
-      font-size: 0.85rem;
-      margin-bottom: 14px;
     }
 
-    .hero-cross {
-      width: 34px;
-      height: 44px;
-      margin: 0 auto 12px;
-      color: var(--gold);
-      filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.4));
+    .page-head {
+      text-align: center;
+      margin-bottom: 26px;
     }
 
-    .hero h1 {
-      margin: 0 0 10px;
+    .page-head h1 {
+      margin: 0 0 8px;
       font-family: "Amiri", serif;
-      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
       color: var(--gold);
     }
 
-    .hero p { margin: 0 auto 24px; max-width: 650px; color: var(--muted); }
+    .page-head p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
 
-    .search-box { max-width: 520px; margin: 0 auto; }
+    .search-box {
+      max-width: 560px;
+      margin: 0 auto 30px;
+    }
 
     .search-box input {
       width: 100%;
@@ -149,7 +96,7 @@
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       outline: none;
     }
 
@@ -158,31 +105,13 @@
       box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
     }
 
-    section { margin-bottom: 42px; }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-      margin-bottom: 18px;
-    }
-
-    .section-head h2 {
-      margin: 0;
-      font-family: "Amiri", serif;
-      font-size: 1.65rem;
-      color: var(--gold);
-    }
-
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 18px;
     }
 
-    .card {
+    .hymn-card {
       background: linear-gradient(180deg, var(--surface), var(--surface-2));
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -192,9 +121,34 @@
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .card:hover { transform: translateY(-3px); border-color: rgba(212, 175, 55, 0.55); }
+    .hymn-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
 
-    .card-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #070d18;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .hymn-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
 
     .tag {
       align-self: flex-start;
@@ -206,23 +160,29 @@
       border: 1px solid rgba(212, 175, 55, 0.28);
     }
 
-    .card h3 { margin: 0; font-size: 1.15rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; flex: 1; }
+    .hymn-body h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
 
-    .btn {
+    .hymn-body p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      flex: 1;
+    }
+
+    .watch-link {
       display: inline-block;
-      text-align: center;
-      margin-top: 8px;
-      padding: 9px 14px;
-      border-radius: 10px;
-      background: var(--gold);
-      color: #0b1220;
-      font-weight: 700;
+      margin-top: 6px;
+      color: var(--gold);
       text-decoration: none;
+      font-weight: 700;
       font-size: 0.9rem;
     }
 
-    .btn:hover { filter: brightness(1.06); }
+    .watch-link:hover { text-decoration: underline; }
 
     footer {
       border-top: 1px solid var(--border);
@@ -235,170 +195,78 @@
   </style>
 </head>
 <body>
-  <div class="prayer-banner">
-    «ثبّتوا، ولا تخافوا؛ فمسيحيّو سوريا جذورُ أرضٍ لا تُقلع، والربُّ معكم في كل زمان.»
+  <div class="container">
+    <div class="top-bar">
+      <a class="back-btn" href="index.html">← العودة إلى الرئيسية</a>
+      <a class="back-btn" href="liturgy.html">الليتورجيا</a>
+    </div>
+
+    <header class="page-head">
+      <h1>قسم التراتيل والألحان الكنسية</h1>
+      <p>تراتيل بيزنطية ومزامير مرتلة مدمجة من يوتيوب مع إمكانية البحث والاستماع المباشر.</p>
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="ابحث عن ترتيلة أو مزمور...">
+      </div>
+    </header>
+
+    <main class="grid" id="hymnsList">
+      <article class="hymn-card" data-title="تراتيل بيزنطية المزامير">
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/rhYvNto-LlE" title="تراتيل بيزنطية المزامير" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="hymn-body">
+          <span class="tag">مزامير بيزنطية</span>
+          <h2>تراتيل بيزنطية — المزامير</h2>
+          <p>مجموعة من المزامير المرتلة باللحن البيزنطي — أداء إيلي أبو مراد.</p>
+          <a class="watch-link" href="https://youtube.com/watch?v=rhYvNto-LlE" target="_blank" rel="noopener">مشاهدة على يوتيوب ←</a>
+        </div>
+      </article>
+
+      <article class="hymn-card" data-title="اعترفوا للرب">
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/F7aaFKH67uM" title="اعترفوا للرب" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="hymn-body">
+          <span class="tag">ترتيلة بيزنطية</span>
+          <h2>اعترفوا للرب</h2>
+          <p>مزمور «اعترفوا للرب فإنه صالح» بأداء بيزنطي.</p>
+          <a class="watch-link" href="https://youtube.com/watch?v=F7aaFKH67uM" target="_blank" rel="noopener">مشاهدة على يوتيوب ←</a>
+        </div>
+      </article>
+
+      <article class="hymn-card" data-title="معنا هو الله">
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/3F24WMqKRws" title="معنا هو الله" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="hymn-body">
+          <span class="tag">مختارات من المزامير</span>
+          <h2>معنا هو الله</h2>
+          <p>مختارات من المزامير — تلحين جوزيف يزبك، أداء إيلي أبو مراد.</p>
+          <a class="watch-link" href="https://youtube.com/watch?v=3F24WMqKRws" target="_blank" rel="noopener">مشاهدة على يوتيوب ←</a>
+        </div>
+      </article>
+
+      <article class="hymn-card" data-title="عذراء يا أم الإله">
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/fkoRiBlNdT0" title="عذراء يا أم الإله" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="hymn-body">
+          <span class="tag">والدة الإله</span>
+          <h2>عذراء يا أم الإله (Agni Parthene)</h2>
+          <p>نشيد القديس نكتاريوس بالعربية — أداء إيلي أبو مراد وراوين سليمان.</p>
+          <a class="watch-link" href="https://youtube.com/watch?v=fkoRiBlNdT0" target="_blank" rel="noopener">مشاهدة على يوتيوب ←</a>
+        </div>
+      </article>
+    </main>
   </div>
 
-  <header>
-    <div class="container header-inner">
-      <a class="brand" href="#top">
-        <span class="brand-cross" aria-hidden="true">
-          <svg viewBox="0 0 64 80" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M32 8V72"/>
-            <path d="M14 28H50"/>
-          </svg>
-        </span>
-        <span>منارة الشرق الأرثوذكسية</span>
-      </a>
-      <nav>
-        <a href="#fathers">الآباء</a>
-        <a href="#liturgy">الليتورجيا</a>
-        <a href="#prayers-section">قسم الصلوات</a>
-        <a href="#churches-section">الكنائس المسيحية</a>
-        <a href="#saints">قصص القديسين</a>
-        <a href="#articles">المقالات</a>
-        <a href="hymns.html">التراتيل</a>
-        <a href="apologetics.html">الرد على الشبهات</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="top" class="container">
-    <section class="hero">
-      <div class="badge">مكتبة رقمية مفتوحة</div>
-      <div class="hero-cross" aria-hidden="true">
-        <svg viewBox="0 0 64 80" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M32 8V72"/>
-          <path d="M14 28H50"/>
-        </svg>
-      </div>
-      <h1>منارة الشرق الأرثوذكسية</h1>
-      <p>منصة رقمية لتنظيم الكتب الآبائية، النصوص الليتورجية، الصلوات، معلومات عن الكنائس المسيحية، قصص القديسين، المقالات، التراتيل، والرد على الشبهات.</p>
-      <div class="search-box">
-        <input id="searchInput" type="search" placeholder="ابحث عن صلاة، كنيسة، قديس، ترتيلة، شبهة، أو مقال...">
-      </div>
-    </section>
-
-    <section id="fathers">
-      <div class="section-head"><h2>قسم الآباء</h2></div>
-      <div class="grid">
-        <article class="card" data-title="مختارات وسير آبائية">
-          <div class="card-body">
-            <span class="tag">الآباء</span>
-            <h3>مختارات وسير آبائية</h3>
-            <p>مدخل إلى كتابات آباء الكنيسة ومواضيعهم الروحية واللاهوتية.</p>
-            <a class="btn" href="#fathers">استعراض القسم</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="liturgy">
-      <div class="section-head"><h2>قسم الليتورجيا</h2></div>
-      <div class="grid">
-        <article class="card" data-title="نصوص وصلوات ليتورجية">
-          <div class="card-body">
-            <span class="tag">الليتورجيا</span>
-            <h3>نصوص وصلوات ليتورجية</h3>
-            <p>ترتيب الصلوات والخدم الكنسية وشروحاتها المختصرة.</p>
-            <a class="btn" href="liturgy.html">استعراض القسم</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="prayers-section">
-      <div class="section-head"><h2>قسم الصلوات</h2></div>
-      <div class="grid">
-        <article class="card" data-title="قسم الصلوات المسيحية اليومية والكنسية">
-          <div class="card-body">
-            <span class="tag">صلوات</span>
-            <h3>الصلوات المسيحية اليومية والكنسية</h3>
-            <p>صلوات الصباح والمساء، الصلاة الربانية، صلاة يسوع، وطلبات الشكر والتوبة.</p>
-            <a class="btn" href="prayers.html">استعراض الصلوات</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="churches-section">
-      <div class="section-head"><h2>معلومات عن الكنائس المسيحية</h2></div>
-      <div class="grid">
-        <article class="card" data-title="معلومات عن الكنائس المسيحية وتاريخها">
-          <div class="card-body">
-            <span class="tag">تاريخ الكنائس</span>
-            <h3>معلومات عن الكنائس المسيحية</h3>
-            <p>تعريف موجز بالتقاليد الكنسية الشرقية والغربية، المجامع، والحضور التاريخي في المشرق.</p>
-            <a class="btn" href="churches.html">استعراض المعلومات</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="saints">
-      <div class="section-head"><h2>قصص القديسين</h2></div>
-      <div class="grid">
-        <article class="card" data-title="قصص القديسين وسيرهم">
-          <div class="card-body">
-            <span class="tag">قصص القديسين</span>
-            <h3>قصص القديسين وسيرهم</h3>
-            <p>سير مختارة مرتبة بالأسماء لقراءة مباشرة بدون PDF.</p>
-            <a class="btn" href="saints.html">استعراض القسم</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="articles">
-      <div class="section-head"><h2>المقالات والدراسات</h2></div>
-      <div class="grid">
-        <article class="card" data-title="دراسات ومقالات">
-          <div class="card-body">
-            <span class="tag">مقالات</span>
-            <h3>دراسات ومقالات</h3>
-            <p>مقالات دورية قابلة للتوسع وربطها بصفحات مستقلة داخل المكتبة.</p>
-            <a class="btn" href="articles.html">قراءة المقالات</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="hymns-section">
-      <div class="section-head"><h2>قسم التراتيل</h2></div>
-      <div class="grid">
-        <article class="card" data-title="التراتيل والألحان الكنسية">
-          <div class="card-body">
-            <span class="tag">تراتيل (فيديو)</span>
-            <h3>التراتيل والألحان الكنسية</h3>
-            <p>تراتيل عربية وبيزنطية مدمجة من يوتيوب مع النصوص الكنسية.</p>
-            <a class="btn" href="hymns.html">استعراض التراتيل</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="apologetics-section">
-      <div class="section-head"><h2>الرد على الشبهات</h2></div>
-      <div class="grid">
-        <article class="card" data-title="الرد على الشبهات اللاهوتية والتاريخية">
-          <div class="card-body">
-            <span class="tag">دفاعيات</span>
-            <h3>الرد على الشبهات اللاهوتية والتاريخية</h3>
-            <p>دراسات وردود موثقة حول الكتاب المقدس، العقيدة، والتاريخ الكنسي.</p>
-            <a class="btn" href="apologetics.html">تصفح الردود</a>
-          </div>
-        </article>
-      </div>
-    </section>
-  </main>
-
   <footer>
-    <div class="container">منارة الشرق الأرثوذكسية — جميع الحقوق محفوظة</div>
+    <div class="container" style="padding:0;">منارة الشرق الأرثوذكسية — جميع الحقوق محفوظة</div>
   </footer>
 
   <script>
     const input = document.getElementById("searchInput");
-    const cards = Array.from(document.querySelectorAll(".card"));
+    const cards = Array.from(document.querySelectorAll(".hymn-card"));
     input.addEventListener("input", () => {
       const q = input.value.trim().toLowerCase();
       cards.forEach((card) => {
