@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مقارنة بين الكنيسة الكاثوليكية والبروتستانتية | منارة الشرق الأرثوذكسية</title>
+  <title>معلومات عن الكنائس المسيحية | منارة الشرق الأرثوذكسية</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M32 10V54M16 26H48' stroke='%23d4af37' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,127 +25,152 @@
 
     body {
       margin: 0;
+      min-height: 100vh;
       font-family: "Cairo", sans-serif;
       background:
         radial-gradient(circle at top, rgba(212, 175, 55, 0.12), transparent 45%),
         linear-gradient(180deg, #09152b 0%, var(--bg) 55%, #070d18 100%);
       color: var(--text);
-      line-height: 1.85;
+      line-height: 1.8;
       overflow-x: hidden;
     }
 
-    .container { width: min(1020px, 92%); margin: 0 auto; }
+    .container { width: min(980px, 92%); margin: 0 auto; padding: 28px 0 60px; }
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(9, 18, 34, 0.9);
-      border-bottom: 1px solid var(--border);
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
     }
 
-    .header-inner {
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s ease;
+    }
+
+    .back-btn:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .page-head {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .page-head h1 {
+      margin: 0 0 8px;
+      font-family: "Amiri", serif;
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
+      color: var(--gold);
+    }
+
+    .page-head p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .search-box {
+      max-width: 560px;
+      margin: 0 auto 28px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .article-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 14px 0;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      font-family: "Amiri", serif;
-      font-size: 1.35rem;
-      color: var(--gold);
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    nav { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    nav a {
+      width: 100%;
+      text-align: right;
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border);
       color: var(--text);
-      text-decoration: none;
-      font-size: 0.9rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      transition: 0.2s ease;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    nav a:hover {
-      color: var(--gold);
+    .article-row:hover {
+      transform: translateY(-2px);
       border-color: var(--gold);
-      background: var(--gold-soft);
     }
 
-    .hero {
-      text-align: center;
-      padding: 44px 22px;
-      margin: 26px 0 28px;
-      border-radius: 20px;
-      background: linear-gradient(180deg, rgba(24, 52, 98, 0.58), rgba(17, 27, 46, 0.9));
-      border: 1px solid var(--border);
+    .article-info h2 {
+      margin: 0 0 4px;
+      font-size: 1.18rem;
+      color: var(--text);
     }
 
-    .hero .badge {
-      display: inline-block;
-      padding: 4px 14px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      color: var(--gold);
-      font-size: 0.85rem;
-      margin-bottom: 12px;
-    }
-
-    .hero h1 {
-      margin: 0 0 10px;
-      font-family: "Amiri", serif;
-      font-size: clamp(1.9rem, 4.2vw, 2.75rem);
-      color: var(--gold);
-    }
-
-    .hero p {
-      margin: 0 auto;
-      max-width: 740px;
+    .article-info span {
+      font-size: 0.9rem;
       color: var(--muted);
     }
 
-    .toc {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-bottom: 28px;
+    .read-link {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
     }
 
-    .toc a {
-      color: #f6e29c;
-      text-decoration: none;
-      font-size: 0.9rem;
-      padding: 7px 14px;
-      border-radius: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .reader {
+      display: none;
+      margin-top: 10px;
     }
 
-    .toc a:hover {
-      border-color: var(--gold);
-      background: var(--gold-soft);
-    }
+    .reader.active { display: block; }
 
-    .item {
+    .reader-card {
       background: linear-gradient(180deg, var(--surface), var(--surface-2));
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px 26px;
-      margin-bottom: 22px;
+      border-radius: 18px;
+      padding: 26px;
+      margin-bottom: 20px;
     }
 
-    .item h2 {
-      margin: 0 0 14px;
+    .reader-card h2 {
+      margin: 0 0 12px;
       font-family: "Amiri", serif;
       color: var(--gold);
       font-size: 1.65rem;
@@ -153,24 +178,19 @@
       padding-bottom: 8px;
     }
 
-    .item h3 {
+    .reader-card h3 {
       margin: 18px 0 8px;
       color: #f6e29c;
       font-size: 1.15rem;
     }
 
-    .item p, .item li {
+    .reader-card p, .reader-card li {
       color: var(--muted);
       margin: 0 0 8px;
-      font-size: 1rem;
     }
 
-    .item strong { color: var(--text); }
-
-    .item ul {
-      margin: 6px 0 12px;
-      padding-right: 22px;
-    }
+    .reader-card strong { color: var(--text); }
+    .reader-card ul { margin: 6px 0 12px; padding-right: 22px; }
 
     .table-wrap {
       overflow-x: auto;
@@ -191,7 +211,7 @@
       text-align: right;
       border-bottom: 1px solid var(--border);
       vertical-align: top;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
     th {
@@ -210,187 +230,197 @@
       text-align: center;
       color: var(--muted);
       font-size: 0.9rem;
-      margin-top: 38px;
+      margin-top: 40px;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container header-inner">
-      <a class="brand" href="index.html">منارة الشرق الأرثوذكسية</a>
-      <nav>
-        <a href="churches.html">العودة لقائمة الكنائس</a>
-        <a href="index.html">الرئيسية</a>
-      </nav>
+  <div class="container">
+    <div class="top-bar">
+      <a class="back-btn" href="index.html">← العودة إلى الرئيسية</a>
+      <button id="backToListBtn" class="back-btn" type="button" style="display:none;">← العودة إلى قائمة الكنائس</button>
     </div>
-  </header>
 
-  <main class="container">
-    <section class="hero">
-      <span class="badge">معلومات عن الكنائس المسيحية</span>
-      <h1>مقارنة شاملة بين الكنيسة الكاثوليكية والكنيسة البروتستانتية</h1>
-      <p>دليل منظم يتناول النشأة، العقيدة، الأسرار، طريقة العبادة، الأعياد، والتنظيم الإداري، مع جدول مقارن لأبرز الفروق الجوهرية بينهما.</p>
+    <div id="listView">
+      <header class="page-head">
+        <h1>معلومات عن الكنائس المسيحية</h1>
+        <p>اختر مقالاً أو دراسة لقراءتها مباشرة بدون PDF.</p>
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="ابحث بعنوان المقال أو الكنيسة...">
+        </div>
+      </header>
+
+      <main class="list" id="articlesList">
+        <button class="article-row" type="button" data-article="catholic-protestant" data-title="مقارنة شاملة بين الكنيسة الكاثوليكية والكنيسة البروتستانتية">
+          <div class="article-info">
+            <h2>مقارنة شاملة بين الكنيسة الكاثوليكية والكنيسة البروتستانتية</h2>
+            <span>دراسة مقارنة • العقيدة، الأسرار، العبادة، والتنظيم</span>
+          </div>
+          <span class="read-link">← قراءة</span>
+        </button>
+      </main>
+    </div>
+
+    <section id="readerView" class="reader" aria-live="polite">
+      <header class="page-head">
+        <h1>مقارنة شاملة بين الكنيسة الكاثوليكية والكنيسة البروتستانتية</h1>
+        <p>دليل منظم يتناول النشأة، العقيدة، الأسرار، طريقة العبادة، الأعياد، والتنظيم الإداري، مع جدول مقارن.</p>
+      </header>
+
+      <article class="reader-card">
+        <h2>أولاً: الكنيسة الكاثوليكية (الكنيسة الرومانية الكاثوليكية)</h2>
+        <p>تعد الكنيسة الكاثوليكية أكبر كنيسة مسيحية في العالم، حيث يتجاوز عدد أتباعها 1.3 مليار مؤمن. وتعتبر نفسها الكنيسة الجامعة التي أسسها المسيح، والممتدة في خط متصل عبر الرسل وبطرس الرسول وصولاً إلى أسقف روما (البابا). وتعود كلمة «كاثوليكية» إلى الأصل اليوناني (Katholikos) وتعني «الجامعة» أو «الشاملة».</p>
+
+        <h3>1. الإيمان والعقيدة (ما يؤمن به الكاثوليك)</h3>
+        <ul>
+          <li><strong>مصادر السلطة الإيمانية:</strong> تؤمن بأن الإعلان الإلهي محفوظ في <strong>الكتاب المقدس</strong> (بما في ذلك الأسفار القانونية الثانية) و<strong>التقليد المقدس</strong>، إضافة إلى <strong>سلطة التعليم الكنسي (Magisterium)</strong> المخولة للبابا والأساقفة.</li>
+          <li><strong>الأسرار السبعة المقدسة:</strong> المعمودية، التثبيت / الميرون، الإفخارستيا، التوبة، مسحة المرضى، الكهنوت، والزواج.</li>
+          <li><strong>التحول الجوهري في الإفخارستيا (Transubstantiation):</strong> تحول الخبز والخمر كاملاً وبصورة حقيقية إلى جسد ودم المسيح في القداس.</li>
+          <li><strong>عقيدة المطهر (Purgatory):</strong> حالة تطهير بعد الموت للمؤمنين الذين يحتاجون لتطهير من الآثار الزمنية لخطاياهم قبل دخول الفردوس.</li>
+          <li><strong>العقائد المريمية:</strong> الحبل بلا دنس (1854) والانتقال بالنفس والجسد (1950).</li>
+        </ul>
+
+        <h3>2. مؤسسة الباباوية ورئاسة البابا</h3>
+        <ul>
+          <li><strong>رأس الكنيسة المنظور:</strong> البابا (أسقف روما) خليفة القديس بطرس الرسول وفق الفهم الكاثوليكي لمتى 16: 18-19.</li>
+          <li><strong>سلطان الخلافة:</strong> سلطة روحية وإدارية مباشرة وعليا على الكنائس والأساقفة الكاثوليك.</li>
+          <li><strong>عصمة البابا (1870):</strong> عصمة في التعليم الإيماني والأخلاقي عند التكلم من الكرسي الرسولي (Ex Cathedra).</li>
+          <li><strong>الإدارة:</strong> الفاتيكان والكرسي الرسولي، ويُنتخب البابا عبر مجمع الكاردينالات (Conclave).</li>
+        </ul>
+
+        <h3>3. طريقة الصلاة والعبادة والطقوس</h3>
+        <ul>
+          <li><strong>القداس الإلهي (Mass):</strong> ليتورجيا الكلمة وليتورجيا الإفخارستيا، وتُقام باللغات المحلية بعد المجمع الفاتيكاني الثاني.</li>
+          <li><strong>صلاة الوردية المقدسة (Rosary):</strong> تأمل في أسرار الفرح، النور، الحزن، والمجد.</li>
+          <li><strong>رسم علامة الصليب:</strong> من الجبهة إلى الصدر، ثم من الكتف الأيسر إلى الأيمن.</li>
+          <li><strong>درب الصليب:</strong> تأمل في 14 مرحلة تمثل آلام المسيح.</li>
+        </ul>
+
+        <h3>4. الأعياد والرهبنة</h3>
+        <ul>
+          <li><strong>الأعياد (التقويم الغريغوري):</strong> القيامة، الميلاد (25 ديسمبر)، الحبل بلا دنس (8 ديسمبر)، الانتقال (15 أغسطس)، جميع القديسين (1 نوفمبر)، وجميع الموتى (2 نوفمبر).</li>
+          <li><strong>الرهبنة:</strong> البندكتية، الفرانسيسكانية، الدومينيكانية، واليسوعية.</li>
+        </ul>
+      </article>
+
+      <article class="reader-card">
+        <h2>ثانياً: الكنيسة البروتستانتية</h2>
+        <p>نشأت في أوروبا عام 1517م كحركة إصلاحية بقيادة مارتن لوثر وجان كالفن وغيرهما، وتشتق التسمية من اللاتينية (Protestari) إثر اعتراض مجمع شباير (1529م).</p>
+
+        <h3>1. المبادئ الخمسة الأساسية (The Five Solas)</h3>
+        <ul>
+          <li><strong>الكتاب المقدس وحده (Sola Scriptura):</strong> 39 سفراً للعهد القديم + 27 للعهد الجديد دون الأسفار القانونية الثانية.</li>
+          <li><strong>الإيمان وحده (Sola Fide):</strong> التبرير والخلاص بالإيمان الفردي بالمسيح.</li>
+          <li><strong>النعمة وحدها (Sola Gratia):</strong> الخلاص هبة مجانية من نعمة الله.</li>
+          <li><strong>المسيح وحده (Solus Christus):</strong> الوسيط الوحيد بين الله والبشر.</li>
+          <li><strong>المجد لله وحده (Soli Deo Gloria):</strong> رفض الإكرام أو السجود الطقسي للمخلوقات.</li>
+        </ul>
+
+        <h3>2. الكهنوت والأسرار والعبادة</h3>
+        <ul>
+          <li><strong>كهنوت جميع المؤمنين:</strong> لا رتب كهنوتية تقليدية؛ والقسيس معلم وراعٍ.</li>
+          <li><strong>الفريضتان:</strong> المعمودية (غالباً للراشدين) والعشاء الرباني (تذكار رمزي).</li>
+          <li><strong>العذراء والقديسون:</strong> احترام العذراء دون لقب «والدة الإله» أو الشفاعة الطقسية.</li>
+          <li><strong>العبادة والأعياد:</strong> مبنى بسيط يتوسطه المنبر، ترانيم بآلات موسيقية، وعظ، وتركيز على الأعياد الكتابية (القيامة، الميلاد، العنصرة).</li>
+          <li><strong>المذاهب:</strong> اللوثرية، الكالفينية، المعمدانية، الخمسينية، والميثودية والأسقفية.</li>
+        </ul>
+      </article>
+
+      <article class="reader-card">
+        <h2>ثالثاً: جدول المقارنة الشاملة</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>وجه المقارنة</th>
+                <th>الكنيسة الكاثوليكية</th>
+                <th>الكنيسة البروتستانتية</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>مصدر السلطة الإيمانية</td>
+                <td>الكتاب المقدس (مع القانونية الثانية) + التقليد + سلطة التعليم الكنسي.</td>
+                <td>الكتاب المقدس وحده (39 + 27 سفراً).</td>
+              </tr>
+              <tr>
+                <td>الخلاص والتبرير</td>
+                <td>الإيمان العامل بالمحبة، النعمة، والأسرار السبعة.</td>
+                <td>الإيمان وحده (Sola Fide) والنعمة وحدها (Sola Gratia).</td>
+              </tr>
+              <tr>
+                <td>الأسرار / الفرائض</td>
+                <td>7 أسرار مقدسة (تحول جوهري في الإفخارستيا).</td>
+                <td>فريضتان: المعمودية والعشاء الرباني (تذكار رمزي).</td>
+              </tr>
+              <tr>
+                <td>السلطة والكهنوت</td>
+                <td>رئاسة البابا وعصمته التعليمية، ورتب كهنوتية كاملة.</td>
+                <td>كهنوت جميع المؤمنين بلا رتب كهنوتية تقليدية.</td>
+              </tr>
+              <tr>
+                <td>مريم العذراء والقديسون</td>
+                <td>تكريم خاص، عقيدتا الحبل بلا دنس والانتقال، وشفاعة.</td>
+                <td>احترام فقط؛ رفض لقب «والدة الإله» والشفاعة والأعياد الخاصة.</td>
+              </tr>
+              <tr>
+                <td>شكل الكنيسة والعبادة</td>
+                <td>أيقونات، تماثيل، الوردية، درب الصليب، وقداس.</td>
+                <td>مبنى بسيط حول المنبر، ترانيم بآلات موسيقية، ووعظ.</td>
+              </tr>
+              <tr>
+                <td>التنظيم الإداري</td>
+                <td>مركزي عالمي (الفاتيكان ومجمع الكاردينالات).</td>
+                <td>لا مركزي (طوائف ومذاهب مستقلة).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
     </section>
-
-    <nav class="toc" aria-label="فهرس المقال">
-      <a href="#catholic">الكنيسة الكاثوليكية</a>
-      <a href="#protestant">الكنيسة البروتستانتية</a>
-      <a href="#comparison">جدول المقارنة الشاملة</a>
-    </nav>
-
-    <article id="catholic" class="item">
-      <h2>أولاً: الكنيسة الكاثوليكية (الكنيسة الرومانية الكاثوليكية)</h2>
-      <p>تعد الكنيسة الكاثوليكية أكبر كنيسة مسيحية في العالم، حيث يتجاوز عدد أتباعها 1.3 مليار مؤمن. وتعتبر نفسها الكنيسة الجامعة التي أسسها المسيح، والممتدة في خط متصل عبر الرسل وبطرس الرسول وصولاً إلى أسقف روما (البابا). وتعود كلمة «كاثوليكية» إلى الأصل اليوناني (Katholikos) وتعني «الجامعة» أو «الشاملة».</p>
-
-      <h3>1. الإيمان والعقيدة (ما يؤمن به الكاثوليك)</h3>
-      <p>تتشارك الكاثوليكية مع الأرثوذكسية في معظم العقائد الأساسية كالتجسد، والتثليث، وعصمة الكتاب المقدس، لكنها تنفرد ببعض المفاهيم اللاهوتية والتنظيمية:</p>
-      <ul>
-        <li><strong>مصادر السلطة الإيمانية:</strong> تؤمن بأن الإعلان الإلهي محفوظ في <strong>الكتاب المقدس</strong> (بما في ذلك الأسفار القانونية الثانية) و<strong>التقليد المقدس</strong>، إضافة إلى <strong>سلطة التعليم الكنسي (Magisterium)</strong> المخولة للبابا والأساقفة في الاتحاد معه لتفسير الكتاب المقدس وتحديد العقائد بصورة معصومة.</li>
-        <li><strong>الأسرار السبعة المقدسة:</strong> المعمودية، التثبيت / الميرون، الإفخارستيا، التوبة، مسحة المرضى، الكهنوت، والزواج.</li>
-        <li><strong>التحول الجوهري في الإفخارستيا (Transubstantiation):</strong> تؤمن بأن الخبز والخمر يتحولان كاملاً وبصورة حقيقية وفائقة إلى جسد ودم المسيح في القداس.</li>
-        <li><strong>عقيدة المطهر (Purgatory):</strong> تؤمن بوجود حالة أو مكان تطهير بعد الموت للمؤمنين الذين ماتوا في نعمة الله لكنهم يحتاجون لتطهير من الآثار الزمنية لخطاياهم قبل دخول الفردوس.</li>
-        <li><strong>عقيدة الحبل بلا دنس (1854 - Immaculate Conception):</strong> أن السيدة العذراء حُفظت معصومة من الخطيئة الأصلية الموروثة منذ لحظة الحبل بها في بطن أمها.</li>
-        <li><strong>عقيدة الانتقال بالنفس والجسد (1950 - Assumption):</strong> أن العذراء مريم بعد نهاية حياتها على الأرض رُفعت بنفسها وجسدها إلى المجد السماوي.</li>
-      </ul>
-
-      <h3>2. مؤسسة الباباوية ورئاسة البابا (Papacy &amp; Papal Primacy)</h3>
-      <ul>
-        <li><strong>رأس الكنيسة المنظور:</strong> يُعتبر البابا (أسقف روما) الخليفة المباشر للقديس بطرس الرسول، استناداً إلى الفهم الكاثوليكي للآية: «أَنْتَ بُطْرُسُ، وَعَلَى هَذِهِ الصَّخْرَةِ أَبْنِي كَنِيسَتِي... وَأَعْطِيكَ مَفَاتِيحَ مَلَكُوتِ السَّمَاوَاتِ» (متى 16: 18-19).</li>
-        <li><strong>سلطان الخلافة:</strong> ليس البابا مجرد «الأول بين المتساوين» شرفياً، بل يمتلك السلطة الروحية والإدارية المباشرة والعليا على كل الكنائس الكاثوليكية والأساقفة في العالم.</li>
-        <li><strong>عقيدة عصمة البابا (1870 - Papal Infallibility):</strong> لا تعني أن البابا معصوم من الخطيئة في حياته الشخصية، بل أنه معصوم من الخطأ في التعليم الإيماني والأخلاقي فقط عندما يتكلم من كرسيه الرسولي (Ex Cathedra) معلناً عقيدة إيمانية أو أخلاقية يجب على جميع الكاثوليك التمسك بها.</li>
-        <li><strong>إدارة الكنيسة ومجمع الكاردينالات:</strong> يُقيم البابا في دولة الفاتيكان بقلب روما، ويساعده «الكرسي الرسولي» والدوائر الفاتيكانية. وعند وفاة البابا أو استقالته، يجتمع «مجمع الكاردينالات» في مجمع مغلق (Conclave) داخل كنيسة السيستين لانتخاب البابا الجديد بالاقتراع السري.</li>
-      </ul>
-
-      <h3>3. طريقة الصلاة والعبادة والطقوس</h3>
-      <ul>
-        <li><strong>القداس الإلهي (Mass):</strong> الممارسة العبادية المركزية، ويُقسم إلى ليتورجيا الكلمة (قراءات من العهدين ووعظة) وليتورجيا الإفخارستيا (تقديم القربان وتحويله والتناول). وبعد المجمع الفاتيكاني الثاني (1962-1965م)، أجيزت القداسات باللغات المحلية الوطنية بعد أن كانت تقام حصراً باللاتينية.</li>
-        <li><strong>صلاة الوردية المقدسة (Rosary):</strong> صلاة تقوية تستخدم فيها المسبحة الكاثوليكية للتأمل في أحداث حياة المسيح والعذراء (أسرار الفرح، النور، الحزن، والمجد) مع تكرار صلاتي «السلام عليك يا مريم» و«أبانا الذي في السماوات».</li>
-        <li><strong>رسم علامة الصليب:</strong> باليد المبسوطة من الجبهة إلى الصدر، ثم من الكتف الأيسر إلى الأيمن (بعكس الأرثوذكس).</li>
-        <li><strong>درب الصليب (Stations of the Cross):</strong> ممارسة طقسية خاصة بالصوم الكبير للتأمل في 14 مرحلة تمثل آلام المسيح وسيره نحو جبل الجلجثة.</li>
-      </ul>
-
-      <h3>4. الأعياد والأزمنة الليتورجية</h3>
-      <p>تعتمد الكنيسة الكاثوليكية الطقس اللاتيني التقويم الغريغوري:</p>
-      <ul>
-        <li><strong>عيد القيامة (الفصح الغربي):</strong> الأحد الأول الذي يلي أول قمر كامل بعد الاعتدال الربيعي، وتسبقه سبعة أسابيع من الصوم الكبير وأسبوع الآلام.</li>
-        <li><strong>عيد الميلاد المجيد (25 ديسمبر):</strong> يقام قداس منتصف الليل الشهير في الفاتيكان وبيت لحم، ويسبقه زمن «المجيء» (Advent) لمدة أربعة أسابيع.</li>
-        <li><strong>أعياد العذراء والقديسين الكبرى:</strong> عيد الحبل بلا دنس (8 ديسمبر)، عيد انتقال العذراء (15 أغسطس)، عيد جميع القديسين (1 نوفمبر)، وعيد جميع الموتى المؤمنين (2 نوفمبر) للصلاة لأجل الأرواح في المطهر.</li>
-      </ul>
-
-      <h3>5. الرهبنة والمؤسسات الكاثوليكية</h3>
-      <ul>
-        <li><strong>الرهبنة البندكتية:</strong> تركز على الصلاة والعمل والهدوء.</li>
-        <li><strong>الرهبنة الفرانسيسكانية:</strong> تركز على الفقر والمحبة وخدمة الفقراء والعناية بالطبيعة.</li>
-        <li><strong>الرهبنة الدومينيكانية:</strong> تركز على اللاهوت والوعظ والدراسة الفلسفية.</li>
-        <li><strong>اليسوعيون (الرهبنة اليسوعية / الجيزويت):</strong> أسسها القديس إغناطيوس دي ليولا، وتركز على التعليم والعلوم والجامعات والإرساليات.</li>
-      </ul>
-    </article>
-
-    <article id="protestant" class="item">
-      <h2>ثانياً: الكنيسة البروتستانتية</h2>
-      <p>نشأت البروتستانتية في أوروبا في القرن السادس عشر عام 1517م كـ «حركة إصلاحية» (Reformation) بقيادة الراهب الألماني مارتن لوثر وجان كالفن وغيرهما، بهدف العودة إلى نصوص الكتاب المقدس الأولية. وتشتق كلمة «بروتستانت» من الفعل اللاتيني (Protestari) أي «المعترضون» أو «المعترفون بالإيمان» إثر اعتراض أمراء ألمان في مجمع شباير (1529م).</p>
-
-      <h3>1. الإيمان والعقيدة (المبادئ الخمسة الأساسية - The Five Solas)</h3>
-      <ul>
-        <li><strong>الكتاب المقدس وحده (Sola Scriptura):</strong> المصدر الوحيد والمطلق للسلطة الإيمانية والأخلاقية. ويرفضون السلطة التشريعية للتقليد الكنسي، ويعتمدون قانون العهد القديم العبري (39 سفراً) والعهد الجديد (27 سفراً) دون الأسفار القانونية الثانية.</li>
-        <li><strong>الإيمان وحده (Sola Fide):</strong> التبرير والخلاص يتحققان بالإيمان الفردي بشخص يسوع المسيح فقط، والأعمال الصالحة هي ثمرة تظهر بعد الخلاص وليست ثمناً له.</li>
-        <li><strong>النعمة وحدها (Sola Gratia):</strong> الخلاص هبة مجانية مطلقة من نعمة الله لا يستحقها الإنسان بجهده الذاتي.</li>
-        <li><strong>المسيح وحده (Solus Christus):</strong> يسوع المسيح هو الوسيط الوحيد بين الله والبشر، ويرفضون الشفاعة الكفارية أو التوسلية للقديسين أو مريم العذراء أو الكهنة.</li>
-        <li><strong>المجد لله وحده (Soli Deo Gloria):</strong> لا يجوز تقديم أي إكرام أو سجود طقسي لأي مخلوق (العذراء، القديسين، الأيقونات، أو التماثيل).</li>
-      </ul>
-
-      <h3>2. الفروق الجوهرية في الكهنوت والأسرار</h3>
-      <ul>
-        <li><strong>كهنوت جميع المؤمنين:</strong> لا يوجد «سر كهنوت» أو رتب كهنوتية تقليدية؛ كل مؤمن له حق الاقتراب المباشر من الله وفهم الكتاب المقدس بنفسه، والقسيس هو معلم وراعٍ ومنظم للخدمة.</li>
-        <li><strong>الفريضتان بدلاً من الأسرار السبعة:</strong>
-          <ul>
-            <li><strong>المعمودية:</strong> غالباً بالتغطيس للمؤمنين الراشدين بعد إعلان إيمانهم الشخصي.</li>
-            <li><strong>العشاء الرباني:</strong> يعتبر لدى غالبيتهم تذكاراً رمزياً لآلام المسيح وموته وليس تحولاً حقيقياً للخبز والخمر.</li>
-          </ul>
-        </li>
-        <li><strong>النظرة إلى العذراء والقديسين:</strong> يحترمون مريم العذراء كأم ليسوع بالجسد، لكنهم يرفضون تلقيبها بـ «والدة الإله» والتوسل بها وإقامة أعياد لها، وكلمة «قديس» تطلق على كل مؤمن حي بالمسيح.</li>
-      </ul>
-
-      <h3>3. طريقة الصلاة والعبادة والطقوس</h3>
-      <ul>
-        <li><strong>شكل ومبنى الكنيسة:</strong> مبنى بسيط يخلو تماماً من الأيقونات والتماثيل والبخور وحوامل الأيقونات والشموع التعبدية، ويتوسطه المنبر (Pulpit) رمزاً لمركزية «كلمة الله والوعظ».</li>
-        <li><strong>الصلاة اليومية واجتماع الأحد:</strong> الصلاة الفردية ارتجالية وتلقائية باللغة الدارجة، ويتكون اجتماع الأحد من التسبيح والترنيم (بمصاحبة البيانو أو الجيتار أو الأورج) والوعظ وشرح الكلمة (30-50 دقيقة).</li>
-        <li><strong>الصوم:</strong> يرفضون الصوم المؤسسي الكنسي المفروض؛ الصوم عمل فردي اختياري وسري بين المؤمن والله بالامتناع الكامل عن الطعام والشراب لفترة محددة.</li>
-      </ul>
-
-      <h3>4. الأعياد والمناسبات الكنسية</h3>
-      <p>يركز البروتستانت على الأعياد الكتابية المرتبطة مباشرة بحياة المسيح ويستبعدون أعياد القديسين والعذراء:</p>
-      <ul>
-        <li><strong>عيد القيامة المجيد (الفصح الإنجيلي):</strong> العيد الأعظم والأهم (غالباً وفق التقويم الغربي).</li>
-        <li><strong>عيد الميلاد المجيد (25 ديسمبر):</strong> ترانيم الميلاد وعظات عن نعمة المحبة والتجسد.</li>
-        <li><strong>أعياد كتابية أخرى:</strong> أحد الشعانين، الجمعة العظيمة، وعيد العنصرة.</li>
-      </ul>
-
-      <h3>5. المذاهب والتنوع الإداري</h3>
-      <ul>
-        <li><strong>اللوثرية (Lutheranism):</strong> أسسها مارتن لوثر في ألمانيا وإسكندنافيا (الأقرب للطقس التقليدي).</li>
-        <li><strong>الكالفينية / الإصلاحية (Calvinism / Reformed):</strong> أسسها جان كالفن في سويسرا (تركز على السيادة المطلقة لله والقدر).</li>
-        <li><strong>المعمدانية (Baptists):</strong> تركز على معمودية البالغين الراشدين واستقلالية كل كنيسة محلية.</li>
-        <li><strong>الخمسينية والإنجيلية الحديثة (Pentecostals / Charismatics):</strong> تركز على مواهب الروح القدس والتسبيح الحماسي.</li>
-        <li><strong>الميثودية والأسقفية (Methodists &amp; Anglicans):</strong> تنتشران في بريطانيا وأمريكا الشمالية.</li>
-      </ul>
-    </article>
-
-    <article id="comparison" class="item">
-      <h2>ثالثاً: جدول المقارنة الشاملة بين الكاثوليكية والبروتستانتية</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>وجه المقارنة</th>
-              <th>الكنيسة الكاثوليكية</th>
-              <th>الكنيسة البروتستانتية</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>مصدر السلطة الإيمانية</td>
-              <td>الكتاب المقدس (مع الأسفار القانونية الثانية) + التقليد المقدس + سلطة التعليم الكنسي (البابا).</td>
-              <td>الكتاب المقدس وحده (39 سفراً للعهد القديم + 27 سفراً للعهد الجديد).</td>
-            </tr>
-            <tr>
-              <td>الخلاص والتبرير</td>
-              <td>الإيمان العامل بالمحبة، والنعمة الإلهية، والأسرار المقدسة.</td>
-              <td>الإيمان وحده (Sola Fide) والنعمة وحدها (Sola Gratia).</td>
-            </tr>
-            <tr>
-              <td>الأسرار / الفرائض</td>
-              <td>7 أسرار مقدسة (تحول جوهري حقيقي في الإفخارستيا).</td>
-              <td>فريضتان فقط: المعمودية (غالباً للراشدين) والعشاء الرباني (تذكار رمزي).</td>
-            </tr>
-            <tr>
-              <td>السلطة والكهنوت</td>
-              <td>رئاسة البابا المطلقة (خليفة بطرس) وعصمته التعليمية، ورتب كهنوتية كاملة.</td>
-              <td>كهنوت جميع المؤمنين: لا يوجد رتب كهنوتية، والقسيس معلم وراعٍ فقط.</td>
-            </tr>
-            <tr>
-              <td>مريم العذراء والقديسون</td>
-              <td>تكريم خاص، عقيدتا الحبل بلا دنس والانتقال، وشفاعة القديسين والملائكة.</td>
-              <td>احترام العذراء فقط؛ رفض لقب «والدة الإله» والشفاعة والأعياد الخاصة بها.</td>
-            </tr>
-            <tr>
-              <td>شكل الكنيسة والعبادة</td>
-              <td>أيقونات، تماثيل، مسبحة الوردية، درب الصليب، وقداس بالطقس الليتورجي.</td>
-              <td>كنيسة بسيطة بلا أيقونات أو بخور، يتركز تصميمها حول المنبر، وترانيم بآلات موسيقية.</td>
-            </tr>
-            <tr>
-              <td>التنظيم الإداري</td>
-              <td>مركزي عالمي يقوده البابا من دولة الفاتيكان بمساعدة مجمع الكاردينالات.</td>
-              <td>لا مركزي؛ مظلة لطوائف ومذاهب مستقلة (اللوثرية، المعمدانية، الكالفينية، الخمسينية...).</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </article>
-  </main>
+  </div>
 
   <footer>
-    <div class="container">منارة الشرق الأرثوذكسية — جميع الحقوق محفوظة</div>
+    <div class="container" style="padding:0;">منارة الشرق الأرثوذكسية — جميع الحقوق محفوظة</div>
   </footer>
+
+  <script>
+    const input = document.getElementById("searchInput");
+    const rows = Array.from(document.querySelectorAll(".article-row"));
+    const listView = document.getElementById("listView");
+    const readerView = document.getElementById("readerView");
+    const backToListBtn = document.getElementById("backToListBtn");
+
+    input.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      rows.forEach((row) => {
+        const text = (row.dataset.title + " " + row.innerText).toLowerCase();
+        row.style.display = text.includes(q) ? "" : "none";
+      });
+    });
+
+    function openReader(pushHash = true) {
+      listView.style.display = "none";
+      readerView.classList.add("active");
+      backToListBtn.style.display = "inline-flex";
+      if (pushHash) history.replaceState(null, "", "#catholic-protestant");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeReader() {
+      readerView.classList.remove("active");
+      backToListBtn.style.display = "none";
+      listView.style.display = "";
+      history.replaceState(null, "", window.location.pathname);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    rows.forEach((row) => row.addEventListener("click", () => openReader(true)));
+    backToListBtn.addEventListener("click", closeReader);
+
+    if (window.location.hash === "#catholic-protestant") {
+      openReader(false);
+    }
+  </script>
 </body>
 </html>
