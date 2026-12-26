@@ -20,14 +20,8 @@
       --gold-soft: rgba(212, 175, 55, 0.14);
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      overflow-x: hidden;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
 
     body {
       margin: 0;
@@ -40,10 +34,7 @@
       overflow-x: hidden;
     }
 
-    .container {
-      width: min(1120px, 92%);
-      margin: 0 auto;
-    }
+    .container { width: min(1120px, 92%); margin: 0 auto; }
 
     .prayer-banner {
       background: linear-gradient(90deg, rgba(212, 175, 55, 0.12), rgba(24, 52, 98, 0.45), rgba(212, 175, 55, 0.12));
@@ -91,17 +82,9 @@
       filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.35));
     }
 
-    .brand-cross svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .brand-cross svg, .hero-cross svg { width: 100%; height: 100%; display: block; }
 
-    nav {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; }
 
     nav a {
       color: var(--text);
@@ -147,12 +130,6 @@
       filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.4));
     }
 
-    .hero-cross svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
     .hero h1 {
       margin: 0 0 10px;
       font-family: "Amiri", serif;
@@ -160,16 +137,9 @@
       color: var(--gold);
     }
 
-    .hero p {
-      margin: 0 auto 24px;
-      max-width: 650px;
-      color: var(--muted);
-    }
+    .hero p { margin: 0 auto 24px; max-width: 650px; color: var(--muted); }
 
-    .search-box {
-      max-width: 520px;
-      margin: 0 auto;
-    }
+    .search-box { max-width: 520px; margin: 0 auto; }
 
     .search-box input {
       width: 100%;
@@ -188,9 +158,7 @@
       box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
     }
 
-    section {
-      margin-bottom: 42px;
-    }
+    section { margin-bottom: 42px; }
 
     .section-head {
       display: flex;
@@ -224,18 +192,9 @@
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(212, 175, 55, 0.55);
-    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(212, 175, 55, 0.55); }
 
-    .card-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
+    .card-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 
     .tag {
       align-self: flex-start;
@@ -247,17 +206,8 @@
       border: 1px solid rgba(212, 175, 55, 0.28);
     }
 
-    .card h3 {
-      margin: 0;
-      font-size: 1.15rem;
-    }
-
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.94rem;
-      flex: 1;
-    }
+    .card h3 { margin: 0; font-size: 1.15rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; flex: 1; }
 
     .btn {
       display: inline-block;
@@ -272,9 +222,7 @@
       font-size: 0.9rem;
     }
 
-    .btn:hover {
-      filter: brightness(1.06);
-    }
+    .btn:hover { filter: brightness(1.06); }
 
     footer {
       border-top: 1px solid var(--border);
@@ -307,6 +255,9 @@
         <a href="#liturgy">الليتورجيا</a>
         <a href="#saints">قصص القديسين</a>
         <a href="#articles">المقالات</a>
+        <a href="hymns.html">التراتيل</a>
+        <a href="apologetics.html">الرد على الشبهات</a>
+        <a href="books.html">كتب PDF</a>
       </nav>
     </div>
   </header>
@@ -321,16 +272,14 @@
         </svg>
       </div>
       <h1>منارة الشرق الأرثوذكسية</h1>
-      <p>منصة رقمية لتنظيم الكتب الآبائية، النصوص الليتورجية، قصص القديسين، والمقالات اللاهوتية والتاريخية بواجهة واضحة وسهلة التصفح.</p>
+      <p>منصة رقمية لتنظيم الكتب الآبائية، النصوص الليتورجية، قصص القديسين، المقالات، التراتيل، الرد على الشبهات، ومكتبة الكتب المسيحية PDF.</p>
       <div class="search-box">
-        <input id="searchInput" type="search" placeholder="ابحث عن كتاب، قديس، قسم، أو مقال...">
+        <input id="searchInput" type="search" placeholder="ابحث عن كتاب، قديس، ترتيلة، شبهة، أو مقال...">
       </div>
     </section>
 
     <section id="fathers">
-      <div class="section-head">
-        <h2>قسم الآباء</h2>
-      </div>
+      <div class="section-head"><h2>قسم الآباء</h2></div>
       <div class="grid">
         <article class="card" data-title="مختارات وسير آبائية">
           <div class="card-body">
@@ -344,9 +293,7 @@
     </section>
 
     <section id="liturgy">
-      <div class="section-head">
-        <h2>قسم الليتورجيا</h2>
-      </div>
+      <div class="section-head"><h2>قسم الليتورجيا</h2></div>
       <div class="grid">
         <article class="card" data-title="نصوص وصلوات ليتورجية">
           <div class="card-body">
@@ -360,9 +307,7 @@
     </section>
 
     <section id="saints">
-      <div class="section-head">
-        <h2>قصص القديسين</h2>
-      </div>
+      <div class="section-head"><h2>قصص القديسين</h2></div>
       <div class="grid">
         <article class="card" data-title="قصص القديسين وسيرهم">
           <div class="card-body">
@@ -376,9 +321,7 @@
     </section>
 
     <section id="articles">
-      <div class="section-head">
-        <h2>المقالات والدراسات</h2>
-      </div>
+      <div class="section-head"><h2>المقالات والدراسات</h2></div>
       <div class="grid">
         <article class="card" data-title="دراسات ومقالات">
           <div class="card-body">
@@ -390,12 +333,52 @@
         </article>
       </div>
     </section>
+
+    <section id="hymns-section">
+      <div class="section-head"><h2>قسم التراتيل</h2></div>
+      <div class="grid">
+        <article class="card" data-title="التراتيل والألحان الكنسية">
+          <div class="card-body">
+            <span class="tag">تراتيل (فيديو)</span>
+            <h3>التراتيل والألحان الكنسية</h3>
+            <p>تراتيل سورية وبيزنطية مدمجة من يوتيوب مع النصوص الكنسية.</p>
+            <a class="btn" href="hymns.html">استعراض التراتيل</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="apologetics-section">
+      <div class="section-head"><h2>الرد على الشبهات</h2></div>
+      <div class="grid">
+        <article class="card" data-title="الرد على الشبهات اللاهوتية والتاريخية">
+          <div class="card-body">
+            <span class="tag">دفاعيات</span>
+            <h3>الرد على الشبهات اللاهوتية والتاريخية</h3>
+            <p>دراسات وردود موثقة حول الكتاب المقدس، العقيدة، والتاريخ الكنسي.</p>
+            <a class="btn" href="apologetics.html">تصفح الردود</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="books-section">
+      <div class="section-head"><h2>كتب مسيحية PDF</h2></div>
+      <div class="grid">
+        <article class="card" data-title="مكتبة الكتب المسيحية PDF">
+          <div class="card-body">
+            <span class="tag">تحميل PDF</span>
+            <h3>مكتبة الكتب المسيحية PDF</h3>
+            <p>كتب آبائية ولاهوتية وروحية قابلة للمعاينة والتحميل المباشر.</p>
+            <a class="btn" href="books.html">فتح مكتبة الكتب</a>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <div class="container">
-      منارة الشرق الأرثوذكسية — جميع الحقوق محفوظة
-    </div>
+    <div class="container">منارة الشرق الأرثوذكسية — جميع الحقوق محفوظة</div>
   </footer>
 
   <script>
