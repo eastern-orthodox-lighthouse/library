@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>التراتيل | منارة الشرق الأرثوذكسية</title>
+  <title>قسم التراتيل | منارة الشرق الأرثوذكسية</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M32 10V54M16 26H48' stroke='%23d4af37' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -13,123 +15,263 @@
       --surface-2: #18253d;
       --border: #2a3c5e;
       --text: #f1f5f9;
-      --muted: #9fb0c8;
+      --muted: #b3c2d6;
       --gold: #d4af37;
       --gold-soft: rgba(212, 175, 55, 0.14);
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
     body {
       margin: 0;
+      min-height: 100vh;
       font-family: "Cairo", sans-serif;
       background:
         radial-gradient(circle at top, rgba(212, 175, 55, 0.12), transparent 45%),
         linear-gradient(180deg, #09152b 0%, var(--bg) 55%, #070d18 100%);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.75;
     }
-    .container { width: min(1080px, 92%); margin: 0 auto; padding: 28px 0 60px; }
-    header { background: rgba(9, 18, 34, 0.92); border-bottom: 1px solid var(--border); padding: 14px 0; position: sticky; top: 0; z-index: 20; backdrop-filter: blur(10px); }
-    .head-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--gold); text-decoration: none; font-family: "Amiri", serif; font-size: 1.3rem; font-weight: 700; }
-    .brand-cross { width: 16px; height: 22px; color: var(--gold); flex-shrink: 0; }
-    .brand-cross svg { width: 100%; height: 100%; display: block; }
-    .back { color: var(--text); text-decoration: none; border: 1px solid var(--border); padding: 6px 14px; border-radius: 999px; font-size: 0.92rem; }
-    .back:hover { border-color: var(--gold); color: var(--gold); }
-    h1 { font-family: "Amiri", serif; color: var(--gold); margin: 16px 0 8px; font-size: clamp(1.8rem, 4vw, 2.5rem); }
-    .subtitle { color: var(--muted); margin: 0 0 20px; }
-    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 24px; }
-    .search { flex: 1; min-width: 240px; padding: 11px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; font-size: 0.96rem; outline: none; }
-    .search:focus { border-color: var(--gold); }
-    .filter { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font-family: inherit; font-size: 0.9rem; }
-    .filter.active { background: var(--gold); color: #0b1220; font-weight: 700; border-color: var(--gold); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
-    .card { background: linear-gradient(180deg, var(--surface), var(--surface-2)); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
-    .video-wrap { position: relative; padding-top: 56.25%; background: #000; }
-    .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .tag { align-self: flex-start; font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(212, 175, 55, 0.28); }
-    .body h3 { margin: 0; color: var(--gold); font-size: 1.15rem; }
-    .body p { margin: 0; color: var(--muted); font-size: 0.93rem; flex: 1; }
-    .yt-link { color: var(--gold); text-decoration: none; font-size: 0.88rem; font-weight: 600; margin-top: 4px; }
-    .yt-link:hover { text-decoration: underline; }
+
+    .container { width: min(1040px, 92%); margin: 0 auto; padding: 28px 0 60px; }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: 0.2s ease;
+    }
+
+    .back-btn:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .page-head {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .page-head h1 {
+      margin: 0 0 8px;
+      font-family: "Amiri", serif;
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
+      color: var(--gold);
+    }
+
+    .page-head p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .search-box {
+      max-width: 560px;
+      margin: 0 auto 30px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .hymn-card {
+      background: linear-gradient(180deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hymn-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #070d18;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .hymn-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .tag {
+      align-self: flex-start;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+    }
+
+    .hymn-body h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .hymn-body p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      flex: 1;
+    }
+
+    .watch-link {
+      display: inline-block;
+      margin-top: 6px;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .watch-link:hover { text-decoration: underline; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container head-row" style="padding:0;">
-      <a class="brand" href="index.html">
-        <span class="brand-cross" aria-hidden="true">
-          <svg viewBox="0 0 64 80" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M32 8V72"/>
-            <path d="M14 28H50"/>
-          </svg>
-        </span>
-        <span>منارة الشرق الأرثوذكسية</span>
-      </a>
-      <a class="back" href="index.html">العودة للرئيسية</a>
-    </div>
-  </header>
-
-  <main class="container">
-    <h1>قسم التراتيل والألحان</h1>
-    <p class="subtitle">تراتيل كنسية وروحية مدمجة من يوتيوب مع إمكانية البحث والفلترة حسب المناسبة.</p>
-
-    <div class="controls">
-      <input id="q" class="search" type="search" placeholder="ابحث عن ترتيلة، مرتل، أو مناسبة...">
-      <button class="filter active" data-cat="all">الكل</button>
-      <button class="filter" data-cat="good-friday">الجمعة العظيمة</button>
-      <button class="filter" data-cat="christmas">الميلاد</button>
+  <div class="container">
+    <div class="top-bar">
+      <a class="back-btn" href="index.html">← العودة إلى الرئيسية</a>
+      <a class="back-btn" href="liturgy.html">الليتورجيا</a>
     </div>
 
-    <div class="grid" id="list">
-      <article class="card" data-cat="good-friday">
+    <header class="page-head">
+      <h1>قسم التراتيل والألحان الكنسية</h1>
+      <p>تراتيل بيزنطية ومزامير مرتلة مدمجة من يوتيوب مع إمكانية البحث والاستماع المباشر.</p>
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="ابحث عن ترتيلة أو مزمور...">
+      </div>
+    </header>
+
+    <main class="grid" id="hymnsList">
+      <article class="hymn-card" data-title="تراتيل بيزنطية المزامير">
         <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/wHu-SRjKPF8" title="وحبيبي - فيروز" allowfullscreen loading="lazy"></iframe>
+          <iframe src="https://www.youtube.com/embed/rhYvNto-LlE" title="تراتيل بيزنطية المزامير" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
-        <div class="body">
-          <span class="tag">الجمعة العظيمة</span>
-          <h3>وحبيبي — فيروز</h3>
-          <p>ترتيلة شرقية من ألبوم «الجمعة الحزينة - تراتيل دينية» (المدة: 2:50).</p>
-          <a class="yt-link" href="https://www.youtube.com/watch?v=wHu-SRjKPF8" target="_blank" rel="noopener">فتح على يوتيوب</a>
+        <div class="hymn-body">
+          <span class="tag">مزامير بيزنطية</span>
+          <h2>تراتيل بيزنطية — المزامير</h2>
+          <p>مجموعة من المزامير المرتلة باللحن البيزنطي — أداء إيلي أبو مراد.</p>
+          <a class="watch-link" href="https://youtube.com/watch?v=rhYvNto-LlE" target="_blank" rel="noopener">مشاهدة على يوتيوب ←</a>
         </div>
       </article>
 
-      <article class="card" data-cat="christmas">
+      <article class="hymn-card" data-title="اعترفوا للرب">
         <div class="video-wrap">
-          <iframe src="https://www.youtube.com/embed/eiLavVSP7gY" title="يا مريم البكر - فيروز" allowfullscreen loading="lazy"></iframe>
+          <iframe src="https://www.youtube.com/embed/F7aaFKH67uM" title="اعترفوا للرب" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
-        <div class="body">
-          <span class="tag">الميلاد</span>
-          <h3>مريم البكر — فيروز</h3>
-          <p>ترتيلة مريمية من ألبوم «تراتيل الميلاد» (المدة: 3:11).</p>
-          <a class="yt-link" href="https://youtu.be/eiLavVSP7gY" target="_blank" rel="noopener">فتح على يوتيوب</a>
+        <div class="hymn-body">
+          <span class="tag">ترتيلة بيزنطية</span>
+          <h2>اعترفوا للرب</h2>
+          <p>مزمور «اعترفوا للرب فإنه صالح» بأداء بيزنطي.</p>
+          <a class="watch-link" href="https://youtube.com/watch?v=F7aaFKH67uM" target="_blank" rel="noopener">مشاهدة على يوتيوب ←</a>
         </div>
       </article>
-    </div>
-  </main>
+
+      <article class="hymn-card" data-title="معنا هو الله">
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/3F24WMqKRws" title="معنا هو الله" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="hymn-body">
+          <span class="tag">مختارات من المزامير</span>
+          <h2>معنا هو الله</h2>
+          <p>مختارات من المزامير — تلحين جوزيف يزبك، أداء إيلي أبو مراد.</p>
+          <a class="watch-link" href="https://youtube.com/watch?v=3F24WMqKRws" target="_blank" rel="noopener">مشاهدة على يوتيوب ←</a>
+        </div>
+      </article>
+
+      <article class="hymn-card" data-title="عذراء يا أم الإله">
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/fkoRiBlNdT0" title="عذراء يا أم الإله" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="hymn-body">
+          <span class="tag">والدة الإله</span>
+          <h2>عذراء يا أم الإله (Agni Parthene)</h2>
+          <p>نشيد القديس نكتاريوس بالعربية — أداء إيلي أبو مراد وراوين سليمان.</p>
+          <a class="watch-link" href="https://youtube.com/watch?v=fkoRiBlNdT0" target="_blank" rel="noopener">مشاهدة على يوتيوب ←</a>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <footer>
+    <div class="container" style="padding:0;">منارة الشرق الأرثوذكسية — جميع الحقوق محفوظة</div>
+  </footer>
 
   <script>
-    const q = document.getElementById("q");
-    const filters = Array.from(document.querySelectorAll(".filter"));
-    const cards = Array.from(document.querySelectorAll(".card"));
-    let activeCat = "all";
-
-    function applyFilter() {
-      const v = q.value.trim().toLowerCase();
+    const input = document.getElementById("searchInput");
+    const cards = Array.from(document.querySelectorAll(".hymn-card"));
+    input.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
       cards.forEach((card) => {
-        const matchCat = activeCat === "all" || card.dataset.cat === activeCat;
-        const matchText = card.innerText.toLowerCase().includes(v);
-        card.style.display = matchCat && matchText ? "" : "none";
-      });
-    }
-
-    q.addEventListener("input", applyFilter);
-    filters.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        filters.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCat = btn.dataset.cat;
-        applyFilter();
+        const text = (card.dataset.title + " " + card.innerText).toLowerCase();
+        card.style.display = text.includes(q) ? "" : "none";
       });
     });
   </script>
