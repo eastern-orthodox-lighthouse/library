@@ -19,36 +19,41 @@
       --gold-soft: rgba(212, 175, 55, 0.14);
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
 
     body {
       margin: 0;
-      font-family: "Cairo", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #15233d 0%, var(--bg) 55%);
+      font-family: "Cairo", sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(212, 175, 55, 0.12), transparent 45%),
+        linear-gradient(180deg, #09152b 0%, var(--bg) 55%, #070d18 100%);
       color: var(--text);
-      line-height: 1.85;
+      line-height: 1.7;
+      overflow-x: hidden;
     }
-
-    a { color: inherit; text-decoration: none; }
 
     .container {
-      max-width: 1080px;
+      width: min(1120px, 92%);
       margin: 0 auto;
-      padding: 0 20px;
     }
 
-    /* Header / Nav */
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      backdrop-filter: blur(10px);
-      background: rgba(11, 18, 32, 0.85);
+      backdrop-filter: blur(12px);
+      background: rgba(9, 18, 34, 0.85);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav-wrap {
+    .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -58,75 +63,91 @@
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
       font-family: "Amiri", serif;
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       color: var(--gold);
+      text-decoration: none;
+      font-weight: 700;
     }
 
     nav {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     nav a {
-      padding: 6px 14px;
-      border-radius: 999px;
+      color: var(--text);
+      text-decoration: none;
       font-size: 0.92rem;
-      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
       border: 1px solid transparent;
       transition: 0.2s ease;
     }
 
     nav a:hover {
-      color: var(--text);
       border-color: var(--border);
       background: var(--surface);
+      color: var(--gold);
     }
 
-    /* Hero */
     .hero {
-      padding: 56px 0 36px;
       text-align: center;
+      padding: 56px 20px 44px;
+      margin: 28px 0 36px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(24, 52, 98, 0.55), rgba(17, 27, 46, 0.85));
+      border: 1px solid var(--border);
     }
 
     .badge {
       display: inline-block;
-      background: var(--gold-soft);
-      color: var(--gold);
-      border: 1px solid rgba(212, 175, 55, 0.35);
       padding: 4px 14px;
       border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold);
       font-size: 0.85rem;
       margin-bottom: 14px;
     }
 
-    h1 {
+    .hero-cross {
+      width: 30px;
+      height: 38px;
+      margin: 0 auto 10px;
+      color: var(--gold);
+      filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.35));
+    }
+
+    .hero-cross svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
       font-family: "Amiri", serif;
-      font-size: clamp(2.1rem, 4vw, 3.1rem);
-      margin: 0 0 12px;
-      line-height: 1.3;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      color: var(--gold);
     }
 
     .hero p {
-      max-width: 680px;
       margin: 0 auto 24px;
+      max-width: 650px;
       color: var(--muted);
-      font-size: 1.05rem;
     }
 
     .search-box {
-      max-width: 480px;
+      max-width: 520px;
       margin: 0 auto;
     }
 
     .search-box input {
       width: 100%;
-      padding: 12px 18px;
-      border-radius: 12px;
+      padding: 13px 18px;
+      border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
@@ -137,41 +158,37 @@
 
     .search-box input:focus {
       border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
     }
 
-    /* Sections */
     section {
-      padding: 28px 0;
+      margin-bottom: 42px;
     }
 
     .section-head {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid var(--border);
       padding-bottom: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .section-head h2 {
       margin: 0;
-      font-size: 1.35rem;
+      font-family: "Amiri", serif;
+      font-size: 1.65rem;
       color: var(--gold);
-    }
-
-    .section-head span {
-      color: var(--muted);
-      font-size: 0.9rem;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 18px;
     }
 
     .card {
-      background: var(--surface);
+      background: linear-gradient(180deg, var(--surface), var(--surface-2));
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
@@ -182,44 +199,33 @@
 
     .card:hover {
       transform: translateY(-3px);
-      border-color: rgba(212, 175, 55, 0.5);
-    }
-
-    .thumb {
-      height: 170px;
-      background: linear-gradient(135deg, var(--surface-2), #0e1729);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold);
-      font-family: "Amiri", serif;
-      font-size: 1.3rem;
-      border-bottom: 1px solid var(--border);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+      border-color: rgba(212, 175, 55, 0.55);
     }
 
     .card-body {
-      padding: 18px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 10px;
       flex: 1;
     }
 
-    .card-body h3 {
-      margin: 0;
-      font-size: 1.1rem;
+    .tag {
+      align-self: flex-start;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.28);
     }
 
-    .card-body p {
+    .card h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .card p {
       margin: 0;
       color: var(--muted);
       font-size: 0.94rem;
@@ -227,38 +233,40 @@
     }
 
     .btn {
-      align-self: flex-start;
-      padding: 8px 14px;
+      display: inline-block;
+      text-align: center;
+      margin-top: 8px;
+      padding: 9px 14px;
       border-radius: 10px;
-      background: var(--gold-soft);
-      color: var(--gold);
-      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: var(--gold);
+      color: #0b1220;
+      font-weight: 700;
+      text-decoration: none;
       font-size: 0.9rem;
-      font-weight: 600;
     }
 
     .btn:hover {
-      background: var(--gold);
-      color: #0b1220;
+      filter: brightness(1.06);
     }
 
     footer {
-      margin-top: 40px;
       border-top: 1px solid var(--border);
-      padding: 24px 0 36px;
+      padding: 24px 0;
       text-align: center;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+      margin-top: 40px;
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="container nav-wrap">
+    <div class="container header-inner">
       <a class="brand" href="#top">✦ منارة الشرق الأرثوذكسية</a>
       <nav>
         <a href="#fathers">الآباء</a>
         <a href="#liturgy">الليتورجيا</a>
+        <a href="#saints">قصص القديسين</a>
         <a href="#articles">المقالات</a>
       </nav>
     </div>
@@ -267,35 +275,30 @@
   <main id="top" class="container">
     <section class="hero">
       <div class="badge">مكتبة رقمية مفتوحة</div>
-     <div class="hero-cross" aria-hidden="true">
-  <svg viewBox="0 0 64 80" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M32 6V74"/>
-    <path d="M16 24H48"/>
-    <path d="M22 14L26 18M42 14L38 18"/>
-    <path d="M22 44L42 36"/>
-  </svg>
-</div>
- <h1>منارة الشرق الأرثوذكسية</h1>
-      <p>منصة رقمية لتنظيم الكتب الآبائية، النصوص الليتورجية، والمقالات اللاهوتية والتاريخية بواجهة واضحة وسهلة التصفح.</p>
+      <div class="hero-cross" aria-hidden="true">
+        <svg viewBox="0 0 64 80" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 8V72"/>
+          <path d="M14 28H50"/>
+        </svg>
+      </div>
+      <h1>منارة الشرق الأرثوذكسية</h1>
+      <p>منصة رقمية لتنظيم الكتب الآبائية، النصوص الليتورجية، قصص القديسين، والمقالات اللاهوتية والتاريخية بواجهة واضحة وسهلة التصفح.</p>
       <div class="search-box">
-        <input id="searchInput" type="search" placeholder="ابحث عن كتاب، قسم، أو مقال...">
+        <input id="searchInput" type="search" placeholder="ابحث عن كتاب، قديس، قسم، أو مقال...">
       </div>
     </section>
 
     <section id="fathers">
       <div class="section-head">
         <h2>قسم الآباء</h2>
-        <span>مختارات وسير</span>
       </div>
       <div class="grid">
-        <article class="card" data-title="كتابات الآباء مختارات آبائية">
-          <div class="thumb">
-            <img src="fathers.jpg" alt="كتابات الآباء" onerror="this.remove(); this.parentElement.textContent='كتابات الآباء';">
-          </div>
+        <article class="card" data-title="مختارات وسير آبائية">
           <div class="card-body">
-            <h3>مختارات آبائية</h3>
-            <p>أضف هنا نبذة عن الكتاب أو رابط ملف PDF للتحميل والقراءة.</p>
-            <a class="btn" href="#articles">قراءة المزيد</a>
+            <span class="tag">الآباء</span>
+            <h3>مختارات وسير آبائية</h3>
+            <p>مدخل إلى كتابات آباء الكنيسة ومواضيعهم الروحية واللاهوتية.</p>
+            <a class="btn" href="#fathers">استعراض القسم</a>
           </div>
         </article>
       </div>
@@ -304,17 +307,30 @@
     <section id="liturgy">
       <div class="section-head">
         <h2>قسم الليتورجيا</h2>
-        <span>الصلوات والطقوس</span>
       </div>
       <div class="grid">
-        <article class="card" data-title="الليتورجيا نصوص القداس">
-          <div class="thumb">
-            <img src="liturgy.jpg" alt="الليتورجيا" onerror="this.remove(); this.parentElement.textContent='الليتورجيا';">
-          </div>
+        <article class="card" data-title="نصوص وصلوات ليتورجية">
           <div class="card-body">
-            <h3>نصوص القداس</h3>
-            <p>شروحات ومراجع طقسية مرتبة لتسهيل الوصول إليها.</p>
-            <a class="btn" href="#articles">استعراض القسم</a>
+            <span class="tag">الليتورجيا</span>
+            <h3>نصوص وصلوات ليتورجية</h3>
+            <p>ترتيب الصلوات والخدم الكنسية وشروحاتها المختصرة.</p>
+            <a class="btn" href="#liturgy">استعراض القسم</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="saints">
+      <div class="section-head">
+        <h2>قصص القديسين</h2>
+      </div>
+      <div class="grid">
+        <article class="card" data-title="قصص القديسين وسيرهم">
+          <div class="card-body">
+            <span class="tag">قصص القديسين</span>
+            <h3>قصص القديسين وسيرهم</h3>
+            <p>سير مختصرة وعِبَر روحية من حياة القديسين والنسّاك عبر العصور.</p>
+            <a class="btn" href="#saints">استعراض القصص</a>
           </div>
         </article>
       </div>
@@ -323,17 +339,14 @@
     <section id="articles">
       <div class="section-head">
         <h2>المقالات والدراسات</h2>
-        <span>أبحاث مختارة</span>
       </div>
       <div class="grid">
-        <article class="card" data-title="مقالات تاريخ الكنيسة واللاهوت">
-          <div class="thumb">
-            <img src="articles.jpg" alt="المقالات" onerror="this.remove(); this.parentElement.textContent='المقالات';">
-          </div>
+        <article class="card" data-title="دراسات ومقالات">
           <div class="card-body">
-            <h3>مقالات مختارة</h3>
-            <p>مساحة مخصصة لنشر المقالات القصيرة أو الروابط الخارجية الموثوقة.</p>
-            <a class="btn" href="#top">العودة للأعلى</a>
+            <span class="tag">مقالات</span>
+            <h3>دراسات ومقالات</h3>
+            <p>مقالات دورية قابلة للتوسع وربطها بملفات PDF أو صفحات مستقلة.</p>
+            <a class="btn" href="#articles">قراءة المقالات</a>
           </div>
         </article>
       </div>
@@ -351,7 +364,7 @@
     const cards = Array.from(document.querySelectorAll(".card"));
     input.addEventListener("input", () => {
       const q = input.value.trim().toLowerCase();
-      cards.forEach(card => {
+      cards.forEach((card) => {
         const text = (card.dataset.title + " " + card.innerText).toLowerCase();
         card.style.display = text.includes(q) ? "" : "none";
       });
