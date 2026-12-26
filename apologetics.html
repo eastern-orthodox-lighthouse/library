@@ -5,74 +5,252 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>الرد على الشبهات | منارة الشرق الأرثوذكسية</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M32 10V54M16 26H48' stroke='%23d4af37' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#0b1220; --surface:#111b2e; --border:#2a3c5e; --text:#f1f5f9; --muted:#9fb0c8; --gold:#d4af37; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:"Cairo",sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
-    .container { width:min(1080px,92%); margin:0 auto; padding:28px 0 60px; }
-    header { background:#091222; border-bottom:1px solid var(--border); padding:14px 0; }
-    .head-row { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
-    .brand { color:var(--gold); text-decoration:none; font-family:"Amiri",serif; font-size:1.3rem; font-weight:700; }
-    .back { color:var(--text); text-decoration:none; border:1px solid var(--border); padding:6px 14px; border-radius:999px; }
-    h1 { font-family:"Amiri",serif; color:var(--gold); margin:16px 0 8px; }
-    .controls { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; }
-    .search { flex:1; min-width:240px; padding:11px 16px; border-radius:12px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-family:inherit; }
-    .filter { padding:8px 14px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text); cursor:pointer; font-family:inherit; }
-    .filter.active { background:var(--gold); color:#0b1220; font-weight:700; border-color:var(--gold); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:10px; }
-    .tag { align-self:flex-start; font-size:0.78rem; padding:3px 10px; border-radius:999px; background:rgba(212,175,55,0.14); color:var(--gold); }
-    .card h3 { margin:0; }
-    .card p { margin:0; color:var(--muted); flex:1; }
-    .btn { text-decoration:none; text-align:center; background:var(--gold); color:#0b1220; font-weight:700; padding:9px 14px; border-radius:10px; }
+    :root {
+      --bg: #0b1220;
+      --surface: #111b2e;
+      --surface-2: #18253d;
+      --border: #2a3c5e;
+      --text: #f1f5f9;
+      --muted: #9fb0c8;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      margin: 0;
+      font-family: "Cairo", sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(212, 175, 55, 0.12), transparent 45%),
+        linear-gradient(180deg, #09152b 0%, var(--bg) 55%, #070d18 100%);
+      color: var(--text);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    .container { width: min(1000px, 92%); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(9, 18, 34, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: "Amiri", serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    nav a:hover { color: var(--gold); border-color: var(--gold); }
+
+    .hero {
+      text-align: center;
+      padding: 40px 20px;
+      margin: 24px 0 32px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(24, 52, 98, 0.55), rgba(17, 27, 46, 0.85));
+      border: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: "Amiri", serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--gold);
+    }
+
+    .hero p { margin: 0 auto; max-width: 720px; color: var(--muted); }
+
+    .item {
+      background: linear-gradient(180deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .item h2 {
+      margin: 0 0 12px;
+      font-family: "Amiri", serif;
+      color: var(--gold);
+      font-size: 1.5rem;
+    }
+
+    .item h3 { margin: 14px 0 6px; font-size: 1.05rem; color: #f6e29c; }
+    .item p, .item li { color: var(--muted); margin: 0 0 8px; }
+    .item ul { margin: 6px 0 10px; padding-right: 20px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 36px;
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="container head-row" style="padding:0;">
-      <a class="brand" href="index.html">✦ منارة الشرق الأرثوذكسية</a>
-      <a class="back" href="index.html">العودة للرئيسية</a>
+    <div class="container header-inner">
+      <a class="brand" href="index.html">منارة الشرق الأرثوذكسية</a>
+      <nav>
+        <a href="index.html">العودة للمكتبة</a>
+      </nav>
     </div>
   </header>
+
   <main class="container">
-    <h1>الرد على الشبهات</h1>
-    <div class="controls">
-      <input id="q" class="search" type="search" placeholder="ابحث عن شبهة أو موضوع...">
-      <button class="filter active" data-cat="all">الكل</button>
-      <button class="filter" data-cat="bible">الكتاب المقدس</button>
-      <button class="filter" data-cat="theology">اللاهوت</button>
-      <button class="filter" data-cat="history">التاريخ الكنسي</button>
-    </div>
-    <div class="grid">
-      <article class="card" data-cat="theology">
-        <span class="tag">اللاهوت</span>
-        <h3>مثال: شبهة حول الثالوث والتجسد</h3>
-        <p>ملخص الرد العقائدي والآبائي. أنشئ ملفاً داخل `apologetics/` واربطه هنا.</p>
-        <a class="btn" href="apologetics/example-reply.html">قراءة الرد الكامل</a>
-      </article>
-    </div>
+    <section class="hero">
+      <h1>أبرز الشبهات ضد العقيدة والمصادر المسيحية والرد عليها</h1>
+      <p>دليل تحليلي يرصد الإشكالات اللاهوتية والتاريخية والنقدية مع التفنيد الأكاديمي والمصادر المعتمدة.</p>
+    </section>
+
+    <article class="item">
+      <h2>1. شبهة تحريف الكتاب المقدس وتناقض المخطوطات</h2>
+      <h3>الشبهة المطروحة</h3>
+      <p>كيف يمكن الاعتماد على الكتاب المقدس ككلمة الله بينما توجد آلاف الاختلافات والنسخ المتباينة بين المخطوطات القديمة، ولا تتوفر المخطوطات الأصلية المكتوبة بخط يد الرسل؟</p>
+      <h3>الرد والتفنيد العلمي</h3>
+      <ul>
+        <li>كثرة المخطوطات عنصر قوة وتوثيق: يمتلك العهد الجديد أكثر من 5,800 مخطوطة يونانية قديمة وما يزيد على 10,000 مخطوطة لاتينية، إضافة إلى مخطوطات سريانية وقبطية ولغات قديمة أخرى تتيح مقارنة النصوص واستعادة النص الأصلي بدقة تتجاوز 99%.</li>
+        <li>طبيعة الاختلافات النصية: أكثر من 95% من الفروق تنحصر في أخطاء هجائية أو ترتيب كلمات أو أدوات تعريف وتنكير، دون أن تتأثر عقيدة مسيحية جوهرية.</li>
+      </ul>
+      <h3>المراجع الأكاديمية المعتمدة</h3>
+      <ul>
+        <li>The Text of the New Testament — بروس متزجر (Bruce M. Metzger).</li>
+        <li>Revisiting the Corruption of the New Testament — دانيال والاس (Daniel Wallace).</li>
+      </ul>
+    </article>
+
+    <article class="item">
+      <h2>2. شبهة تناقض التثليث مع التوحيد واقتباسه من الوثنيات</h2>
+      <h3>الشبهة المطروحة</h3>
+      <p>فكرة الإله المصلوب أو الثالوث تعد تناقضًا منطقيًا مع التوحيد المطلق، ويُزعم أنها متأثرة بالثلاثيات الوثنية القديمة أو تبلورت في مجمع نيقية عام 325م.</p>
+      <h3>الرد والتفنيد العلمي</h3>
+      <ul>
+        <li>التمييز بين الجوهر والأقنوم: الله جوهر إلهي واحد يُعلن عن ذاته في ثلاثة أقانيم متمايزة في الخواص والعلاقات الداخلية ومتحدة في الجوهر والقدرة.</li>
+        <li>الجذور الكتابية والآبائية: يظهر الإعلان الثالوثي في أسفار العهد الجديد (مثل متى 28: 19 و2 كورنثوس 13: 14) وفي كتابات آباء القرنين الأول والثاني قبل مجمع نيقية.</li>
+      </ul>
+      <h3>المراجع الأكاديمية المعتمدة</h3>
+      <ul>
+        <li>The Forgotten Trinity — جيمس وايت (James R. White).</li>
+        <li>تجسد الكلمة (On the Incarnation) — القديس أثناسيوس الرسولي.</li>
+      </ul>
+    </article>
+
+    <article class="item">
+      <h2>3. شبهة أخلاقيات حروب العهد القديم وأمر المحو</h2>
+      <h3>الشبهة المطروحة</h3>
+      <p>الأوامر الواردة في سفري التثنية ويشوع تجاه شعوب كنعان تبدو متناقضة مع تعاليم يسوع الداعية إلى المحبة والمسامحة.</p>
+      <h3>الرد والتفنيد العلمي</h3>
+      <ul>
+        <li>دينونة قضائية وأخلاقية وليست استئصالًا عرقيًا، بعد إمهال امتد 400 سنة (تكوين 15: 16).</li>
+        <li>أسلوب المبالغة الحربية في نصوص الشرق الأدنى القديم حيث كانت تعبيرات «المحو التام» صيغًا بلاغية تشير إلى كسر السيادة العسكرية.</li>
+      </ul>
+      <h3>المراجع الأكاديمية المعتمدة</h3>
+      <ul>
+        <li>Is God a Moral Monster? — بول كوبان (Paul Copan).</li>
+        <li>Show Them No Mercy: 4 Views on God and Canaanite Genocide.</li>
+      </ul>
+    </article>
+
+    <article class="item">
+      <h2>4. شبهة الصلب والفداء وموت الإله</h2>
+      <h3>الشبهة المطروحة</h3>
+      <p>كيف يموت الإله الخالق على الصليب، وهل يحتاج إلى ذبيحة دموية ليغفر بدل العفو المباشر؟</p>
+      <h3>الرد والتفنيد العلمي</h3>
+      <ul>
+        <li>التمايز بين الطبيعتين: اللاهوت غير مائت، والموت وقع على الطبيعة البشرية الكاملة المتحدة بالأقنوم الإلهي دون انفصال.</li>
+        <li>تكامل العدالة والرحمة: الصليب يجمع بين استيفاء العدل الإلهي وإعلان المحبة الفدائية.</li>
+      </ul>
+      <h3>المراجع الأكاديمية المعتمدة</h3>
+      <ul>
+        <li>The Cross of Christ — جون ستوت (John Stott).</li>
+        <li>لماذا صار الله إنسانًا؟ (Cur Deus Homo) — أنسلم من كانتربري.</li>
+      </ul>
+    </article>
+
+    <article class="item">
+      <h2>5. شبهة أسطورة القيامة والتأثر بالأديان السرية</h2>
+      <h3>الشبهة المطروحة</h3>
+      <p>الزعم بأن قيامة المسيح أسطورة مستوحاة من آلهة الشرق القديمة أو اختلاق من التلاميذ.</p>
+      <h3>الرد والتفنيد العلمي</h3>
+      <ul>
+        <li>الفرق النوعي بين الميثولوجيا والحدث التاريخي المرتبط بزمن ومكان وشخصيات تاريخية كبيلاطس البنطي.</li>
+        <li>منهجية الحقائق الدنيا: موت المسيح صلبًا، وفراغ القبر، والتحول الجذري في سلوك التلاميذ واستعدادهم للاستشهاد.</li>
+      </ul>
+      <h3>المراجع الأكاديمية المعتمدة</h3>
+      <ul>
+        <li>The Resurrection of the Son of God — ن. ت. رايت (N. T. Wright).</li>
+        <li>The Case for the Resurrection of Jesus — غاري هابيرماس وميكائيل ليكونا.</li>
+      </ul>
+    </article>
+
+    <article class="item">
+      <h2>6. شبهة اختلافات وفروق الأناجيل الأربعة</h2>
+      <h3>الشبهة المطروحة</h3>
+      <p>التباينات بين الأناجيل الأربعة في التفاصيل أو الأنساب تُعتبر دليلًا على التناقض.</p>
+      <h3>الرد والتفنيد العلمي</h3>
+      <ul>
+        <li>التوافق التكاملي واختلاف الجمهور والتركيز اللاهوتي لكل إنجيل (متى، مرقس، لوقا، يوحنا) كشهادات مستقلة.</li>
+        <li>سلاسل الأنساب: متى يبرز النسب الملكي القانوني عبر يوسف، ولوقا يركز على النسب الطبيعي عبر مريم.</li>
+      </ul>
+      <h3>المراجع الأكاديمية المعتمدة</h3>
+      <ul>
+        <li>The Historical Reliability of the Gospels — كريج بلومبرج (Craig Blomberg).</li>
+        <li>An Examination of the Testimony of the Four Evangelists — سيمون جرينليف (Simon Greenleaf).</li>
+      </ul>
+    </article>
+
+    <article class="item">
+      <h2>7. شبهة صمت المصادر التاريخية المعاصرة عن معجزات المسيح</h2>
+      <h3>الشبهة المطروحة</h3>
+      <p>لماذا لم يسهب المؤرخون الرومان واليونانيون المعاصرون في الحديث عن معجزات المسيح؟</p>
+      <h3>الرد والتفنيد العلمي</h3>
+      <ul>
+        <li>الموقع الجغرافي والسياسي ليهوذا كإقليم بعيد عن مركز القرار في روما.</li>
+        <li>وجود إشارات مبكرة لدى مؤرخين غير مسيحيين مثل تاسيتوس، ويوسيفوس فلافيوس، وسويتونيوس، وبليني الصغير، ولوسيان الساموساطي.</li>
+      </ul>
+      <h3>المراجع الأكاديمية المعتمدة</h3>
+      <ul>
+        <li>The Historical Jesus: Ancient Evidence for the Life of Christ — غاري هابيرماس.</li>
+        <li>Jesus and the Eyewitnesses — ريتشارد باوكام (Richard Bauckham).</li>
+      </ul>
+    </article>
   </main>
-  <script>
-    const q = document.getElementById("q");
-    const filters = Array.from(document.querySelectorAll(".filter"));
-    const cards = Array.from(document.querySelectorAll(".card"));
-    let activeCat = "all";
-    function applyFilter() {
-      const v = q.value.trim().toLowerCase();
-      cards.forEach(c => {
-        const matchCat = activeCat === "all" || c.dataset.cat === activeCat;
-        const matchText = c.innerText.toLowerCase().includes(v);
-        c.style.display = (matchCat && matchText) ? "" : "none";
-      });
-    }
-    q.addEventListener("input", applyFilter);
-    filters.forEach(btn => btn.addEventListener("click", () => {
-      filters.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      activeCat = btn.dataset.cat;
-      applyFilter();
-    }));
-  </script>
+
+  <footer>
+    <div class="container">منارة الشرق الأرثوذكسية — جميع الحقوق محفوظة</div>
+  </footer>
 </body>
 </html>
