@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المقالات والدراسات | منارة الشرق الأرثوذكسية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #111b2e;
+      --surface-2: #18253d;
+      --border: #2a3c5e;
+      --text: #f1f5f9;
+      --muted: #9fb0c8;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Cairo", sans-serif;
+      background: linear-gradient(180deg, #09152b 0%, var(--bg) 55%, #070d18 100%);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    .container { width: min(920px, 92%); margin: 0 auto; padding: 32px 0 56px; }
+    .back {
+      display: inline-block;
+      color: var(--gold);
+      text-decoration: none;
+      margin-bottom: 18px;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 0.9rem;
+    }
+    .header-box {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    h1 {
+      font-family: "Amiri", serif;
+      color: var(--gold);
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      margin: 0 0 8px;
+    }
+    .header-box p { color: var(--muted); margin: 0 0 20px; }
+    .search-box { max-width: 480px; margin: 0 auto; }
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--gold); }
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(180deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .item:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .item-title {
+      font-family: "Amiri", serif;
+      font-size: 1.25rem;
+      color: var(--gold);
+      margin: 0 0 2px;
+    }
+    .item-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .arrow {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="index.html">← العودة إلى الرئيسية</a>
+    <div class="header-box">
+      <h1>المقالات والدراسات</h1>
+      <p>اختر مقالاً أو دراسة لقراءتها مباشرة بدون PDF.</p>
+      <div class="search-box">
+        <input id="articleSearch" type="search" placeholder="ابحث بعنوان المقال أو الكاتب...">
+      </div>
+    </div>
+
+    <div class="list">
+      <a class="item" href="articles/syria-christians.html" data-name="المسيحيون في سوريا بعد سقوط النظام الياس">
+        <div>
+          <div class="item-title">المسيحيون في سوريا بعد سقوط النظام: بين تجذر التاريخ ومخاض البقاء</div>
+          <p class="item-desc">دراسة وتحليل • الكاتب: الياس</p>
+        </div>
+        <span class="arrow">قراءة ←</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const input = document.getElementById("articleSearch");
+    const items = Array.from(document.querySelectorAll(".item"));
+    input.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      items.forEach((item) => {
+        const text = (item.dataset.name + " " + item.innerText).toLowerCase();
+        item.style.display = text.includes(q) ? "" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
