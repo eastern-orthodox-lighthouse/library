@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صلوات أرثوذكسية ودستور الإيمان | منارة الشرق الأرثوذكسية</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M32 10V54M16 26H48' stroke='%23d4af37' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #111b2e;
+      --surface-2: #18253d;
+      --border: #2a3c5e;
+      --text: #f1f5f9;
+      --muted: #b3c2d6;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+
+    body {
+      margin: 0;
+      font-family: "Cairo", sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(212, 175, 55, 0.12), transparent 45%),
+        linear-gradient(180deg, #09152b 0%, var(--bg) 55%, #070d18 100%);
+      color: var(--text);
+      line-height: 1.9;
+      overflow-x: hidden;
+    }
+
+    .container { width: min(960px, 92%); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(9, 18, 34, 0.9);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: "Amiri", serif;
+      font-size: 1.35rem;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      transition: 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 44px 22px;
+      margin: 26px 0 28px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(24, 52, 98, 0.58), rgba(17, 27, 46, 0.9));
+      border: 1px solid var(--border);
+    }
+
+    .hero .badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold);
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: "Amiri", serif;
+      font-size: clamp(1.9rem, 4.2vw, 2.75rem);
+      color: var(--gold);
+    }
+
+    .hero p {
+      margin: 0 auto;
+      max-width: 700px;
+      color: var(--muted);
+    }
+
+    .toc {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .toc a {
+      color: #f6e29c;
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 7px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .toc a:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .section-block {
+      margin-bottom: 34px;
+    }
+
+    .section-title {
+      font-family: "Amiri", serif;
+      font-size: 1.7rem;
+      color: var(--gold);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin: 0 0 18px;
+    }
+
+    .item {
+      background: linear-gradient(180deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+
+    .item h3 {
+      margin: 0 0 8px;
+      color: #f6e29c;
+      font-size: 1.15rem;
+    }
+
+    .item p {
+      margin: 0;
+      color: var(--text);
+      font-size: 1.02rem;
+    }
+
+    .creed {
+      background: linear-gradient(180deg, rgba(24, 52, 98, 0.4), var(--surface-2));
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 18px;
+      padding: 26px 28px;
+      text-align: center;
+    }
+
+    .creed p {
+      margin: 0 0 6px;
+      color: var(--text);
+      font-size: 1.05rem;
+    }
+
+    .creed .amen {
+      margin-top: 12px;
+      color: var(--gold);
+      font-weight: 700;
+      font-family: "Amiri", serif;
+      font-size: 1.3rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 38px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html">منارة الشرق الأرثوذكسية</a>
+      <nav>
+        <a href="index.html">العودة للمكتبة</a>
+        <a href="liturgy.html">الليتورجيا</a>
+        <a href="hymns.html">التراتيل</a>
+        <a href="apologetics.html">الرد على الشبهات</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">قسم الصلوات</span>
+      <h1>صلوات أرثوذكسية ودستور الإيمان</h1>
+      <p>مجموعة مختارة من الصلوات الموجهة للرب يسوع المسيح، والصلوات الموجهة للسيدة العذراء والدة الإله، ودستور الإيمان النيقاوي القسطنطيني.</p>
+    </section>
+
+    <nav class="toc" aria-label="فهرس الصلوات">
+      <a href="#lord-prayers">الصلوات الموجهة للرب</a>
+      <a href="#theotokos-prayers">الصلوات الموجهة للسيدة العذراء</a>
+      <a href="#creed">دستور الإيمان</a>
+    </nav>
+
+    <section id="lord-prayers" class="section-block">
+      <h2 class="section-title">أولاً: الصلوات الموجهة للرب (الله / يسوع المسيح)</h2>
+
+      <article class="item">
+        <h3>1. صلاة يسوع (صلاة القلب)</h3>
+        <p>أيها الرب يسوع المسيح ابن الله، ارحمني أنا الخاطئ.</p>
+      </article>
+
+      <article class="item">
+        <h3>2. الصلاة الربانية (أبانا الذي في السماوات)</h3>
+        <p>أبانا الذي في السماوات، ليتقدس اسمك، ليأت ملكوتك، لتكن مشيئتك كما في السماء كذلك على الأرض. خبزنا كفافنا أعطنا اليوم، واترك لنا ما علينا كما نترك نحن لمن له علينا، ولا تدخلنا في تجربة، لكن نجنا من الشرير. لأن لك الملك والقوة والمجد إلى الأبد. أمين.</p>
+      </article>
+
+      <article class="item">
+        <h3>3. صلاة المجد الثلاثي (تريساغيون)</h3>
+        <p>قدوس الله، قدوس القوي، قدوس الذي لا يموت ارحمنا. (ثلاث مرات)<br>المجد للآب والابن والروح القدس، الآن وكل أوان وإلى دهر الداهرين. أمين.</p>
+      </article>
+
+      <article class="item">
+        <h3>4. صلاة للروح القدس (أيها الملك السماوي)</h3>
+        <p>أيها الملك السماوي المعزي، روح الحق، الحاضر في كل مكان والمالئ الكل، كنز الصالحات وواهب الحياة، هلم واحلل فينا، وطهرنا من كل دنس، وخلّص أيها الصالح نفوسنا.</p>
+      </article>
+
+      <article class="item">
+        <h3>5. صلاة قبل تناول الشكر (الإفخارستيا)</h3>
+        <p>إني أؤمن يا رب وأعترف أنك أنت هو المسيح ابن الله الحي، الذي أتى إلى العالم ليخلص الخطاة الذين أولهم أنا. وأؤمن أن هذا هو جسدك الطاهر بعينه، وهذا هو دمك الكريم بذاته. فأطلب إليك أن ترحمني وتغفر لي زلاتي... وتؤهلني بلا إدانة للاشتراك في أسرارك المقدسة لغفران الخطايا وللحياة الأبدية. أمين.</p>
+      </article>
+
+      <article class="item">
+        <h3>6. طروبارية القيامة (ترنيمة عيد الفصح)</h3>
+        <p>المسيح قام من بين الأموات، ووطئ الموت بالموت، ووهب الحياة للذين في القبور.</p>
+      </article>
+    </section>
+
+    <section id="theotokos-prayers" class="section-block">
+      <h2 class="section-title">ثانياً: الصلوات الموجهة للسيدة العذراء (والدة الإله / الثيوتوكوس)</h2>
+
+      <article class="item">
+        <h3>1. صلاة البشارة (التحية الملائكية)</h3>
+        <p>افرحي يا والدة الإله العذراء، يا مريم المملوءة نعمة، الرب معك، مباركة أنتِ في النساء، ومباركة هي ثمرة بطنك، لأنكِ ولدت مخلص نفوسنا.</p>
+      </article>
+
+      <article class="item">
+        <h3>2. صلاة بواجب الصدقة (Axion Estin)</h3>
+        <p>بواجب الصدقة حقاً نغبّط والدة الإله الدائمة الطوبى، المعصومة من كل زلل أم إلهنا، يا من هي أكرم من الشيروبيم، وأمجد بلا قياس من السيرافيم، التي بلا فساد ولدت الله الكلمة، حقاً إنك والدة الإله إياك نعظم.</p>
+      </article>
+
+      <article class="item">
+        <h3>3. نشيد القنداق (صلاة "إني أنا مدينتك")</h3>
+        <p>إني أنا مدينتك يا والدة الإله، أكتب لكِ رايات الغلبة، وتشكرات الخلاص، مستنقذةً من الشدائد؛ بل بما أن لك العزة التي لا تقهر، أعتقيني من كل المصائب، حتى أصرخ إليكِ: افرحي يا عروساً لا عروس لها.</p>
+      </article>
+
+      <article class="item">
+        <h3>4. صلاة الملاذ الحصين</h3>
+        <p>ليس لنا ملاذ ولا رجاء غيرك يا سيدة، أنتِ العضد وبك نفتخر، وعليك نتكل، فلا نخزى بل نخلص بشفاعتك.</p>
+      </article>
+
+      <article class="item">
+        <h3>5. الصلاة الختامية لطلب شفاعة العذراء</h3>
+        <p>يا ثاوتوكوس (والدة الإله)، أنتِ هي الكرمة الحقيقية التي أثمرت لنا ثمرة الحياة، نتوسل إليكِ يا سيدة أن تشفعي مع الرسل وسائر القديسين لرحمة نفوسنا.</p>
+      </article>
+    </section>
+
+    <section id="creed" class="section-block">
+      <h2 class="section-title">ثالثاً: دستور الإيمان (قانون الإيمان النيقاوي القسطنطيني)</h2>
+      <div class="creed">
+        <p>بالحقيقة نؤمن بإله واحد</p>
+        <p>آب ضابط الكل، خالق السماء والأرض، ما يرى وما لا يُرى.</p>
+        <p>وبرب واحد يسوع المسيح ابن الله الوحيد،</p>
+        <p>المولود من الآب قبل كل الدهور،</p>
+        <p>نور من نور، إله حق من إله حق،</p>
+        <p>مولود غير مخلوق، مساوٍ للآب في الجوهر، الذي به كان كل شيء.</p>
+        <p>الذي من أجلنا نحن البشر ومن أجل خلاصنا نزل من السماء،</p>
+        <p>وتجسد من الروح القدس ومن مريم العذراء وتأنس.</p>
+        <p>وصلب عنا على عهد بيلاطس البنطي،</p>
+        <p>وتألم وقبر وقام في اليوم الثالث كما في الكتب.</p>
+        <p>وصعد إلى السماء، وجلس عن يمين الآب،</p>
+        <p>وأيضاً يأتي بمجد ليدين الأحياء والأموات، الذي لا فناء لملكه.</p>
+        <p>وبالروح القدس، الرب المحي المنبثق من الآب،</p>
+        <p>الذي هو مع الآب والابن يسجد له ويمجد،</p>
+        <p>الناطق بالأنبياء.</p>
+        <p>وبكنيسة واحدة مقدسة جامعة رسولية.</p>
+        <p>ونعترف بمعمودية واحدة لغفران الخطايا.</p>
+        <p>ونترجى قيامة الموتى</p>
+        <p>والحياة في الدهر العتيد.</p>
+        <p class="amen">أمين.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">منارة الشرق الأرثوذكسية — جميع الحقوق محفوظة</div>
+  </footer>
+</body>
+</html>
