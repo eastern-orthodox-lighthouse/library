@@ -35,7 +35,7 @@
       overflow-x: hidden;
     }
 
-    .container { width: min(960px, 92%); margin: 0 auto; padding: 28px 0 60px; }
+    .container { width: min(1000px, 92%); margin: 0 auto; padding: 28px 0 60px; }
 
     .top-bar {
       display: flex;
@@ -68,10 +68,7 @@
       background: var(--gold-soft);
     }
 
-    .page-head {
-      text-align: center;
-      margin-bottom: 26px;
-    }
+    .page-head { text-align: center; margin-bottom: 26px; }
 
     .page-head h1 {
       margin: 0 0 8px;
@@ -80,16 +77,9 @@
       color: var(--gold);
     }
 
-    .page-head p {
-      margin: 0 0 22px;
-      color: var(--muted);
-      font-size: 1rem;
-    }
+    .page-head p { margin: 0 0 22px; color: var(--muted); font-size: 1rem; }
 
-    .search-box {
-      max-width: 560px;
-      margin: 0 auto 28px;
-    }
+    .search-box { max-width: 560px; margin: 0 auto 28px; }
 
     .search-box input {
       width: 100%;
@@ -108,20 +98,16 @@
       box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
     }
 
-    .list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .list { display: flex; flex-direction: column; gap: 14px; }
 
-    .item-row {
+    .topic-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       width: 100%;
       text-align: right;
-      padding: 20px 24px;
+      padding: 18px 24px;
       border-radius: 16px;
       background: linear-gradient(180deg, var(--surface), var(--surface-2));
       border: 1px solid var(--border);
@@ -131,80 +117,41 @@
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .item-row:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
-    }
+    .topic-row:hover { transform: translateY(-2px); border-color: var(--gold); }
 
-    .item-info h2 {
-      margin: 0 0 4px;
-      font-size: 1.15rem;
-      color: var(--text);
-    }
+    .topic-info h2 { margin: 0 0 4px; font-size: 1.18rem; color: var(--text); }
+    .topic-info span { font-size: 0.9rem; color: var(--muted); }
 
-    .item-info span {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
+    .read-link { color: var(--gold); font-weight: 700; font-size: 0.95rem; white-space: nowrap; }
 
-    .read-link {
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 0.95rem;
-      white-space: nowrap;
-    }
-
-    .reader {
-      display: none;
-      margin-top: 10px;
-    }
-
+    .reader { display: none; margin-top: 10px; }
     .reader.active { display: block; }
 
     .reader-card {
       background: linear-gradient(180deg, var(--surface), var(--surface-2));
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 26px;
+      padding: 24px 26px;
       margin-bottom: 20px;
     }
 
     .reader-card h2 {
-      margin: 0 0 16px;
+      margin: 0 0 12px;
       font-family: "Amiri", serif;
       color: var(--gold);
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       border-bottom: 1px solid rgba(212, 175, 55, 0.25);
-      padding-bottom: 10px;
+      padding-bottom: 8px;
     }
 
-    .box {
-      border-radius: 14px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
-      border: 1px solid var(--border);
-      background: rgba(11, 18, 32, 0.55);
+    .reader-card h3 {
+      margin: 14px 0 8px;
+      color: var(--gold);
+      font-size: 1.15rem;
     }
 
-    .box.doubt {
-      border-right: 4px solid var(--gold);
-    }
-
-    .box h3 {
-      margin: 0 0 8px;
-      color: #f6e29c;
-      font-size: 1.1rem;
-    }
-
-    .box p, .box li {
-      margin: 0 0 8px;
-      color: var(--muted);
-    }
-
-    .box ul {
-      margin: 6px 0 0;
-      padding-right: 20px;
-    }
+    .reader-card p, .reader-card li { color: var(--muted); margin: 0 0 8px; }
+    .reader-card ul { margin: 6px 0 12px; padding-right: 22px; }
 
     footer {
       border-top: 1px solid var(--border);
@@ -225,32 +172,32 @@
 
     <div id="listView">
       <header class="page-head">
-        <h1>الرد على الشبهات اللاهوتية والتاريخية</h1>
-        <p>اختر شبهة من القائمة لقراءة نصها والرد عليها مباشرة.</p>
+        <h1>الرد على الشبهات</h1>
+        <p>دراسات دفاعية وعقائدية وتاريخية للقراءة المباشرة</p>
         <div class="search-box">
           <input id="searchInput" type="search" placeholder="ابحث عن شبهة أو موضوع...">
         </div>
       </header>
 
-      <main class="list" id="itemsList">
-        <button class="item-row" type="button" data-item="corruption" data-title="شبهة تحريف الكتاب المقدس وتناقض المخطوطات">
-          <div class="item-info">
+      <main class="list" id="topicsList">
+        <button class="topic-row" type="button" data-topic="manuscripts" data-title="1. شبهة تحريف الكتاب المقدس وتناقض المخطوطات نقد نصي المخطوطات والتوثيق العلمي">
+          <div class="topic-info">
             <h2>1. شبهة تحريف الكتاب المقدس وتناقض المخطوطات</h2>
             <span>نقد نصي • المخطوطات والتوثيق العلمي</span>
           </div>
           <span class="read-link">← قراءة</span>
         </button>
 
-        <button class="item-row" type="button" data-item="trinity" data-title="شبهة التثليث والشرك">
-          <div class="item-info">
+        <button class="topic-row" type="button" data-topic="trinity" data-title="2. شبهة التثليث والشرك عقيدة الوحدانية والأقانيم">
+          <div class="topic-info">
             <h2>2. شبهة التثليث والشرك</h2>
             <span>عقيدة • الوحدانية والأقانيم</span>
           </div>
           <span class="read-link">← قراءة</span>
         </button>
 
-        <button class="item-row" type="button" data-item="divinity" data-title="شبهة ألوهية المسيح وصلبه">
-          <div class="item-info">
+        <button class="topic-row" type="button" data-topic="divinity-crucifixion" data-title="3. شبهة ألوهية المسيح وصلبه لاهوت وتاريخ التجسد والفداء">
+          <div class="topic-info">
             <h2>3. شبهة ألوهية المسيح وصلبه</h2>
             <span>لاهوت وتاريخ • التجسد والفداء</span>
           </div>
@@ -259,55 +206,69 @@
       </main>
     </div>
 
-    <section id="reader-corruption" class="reader" aria-live="polite">
+    <!-- 1. شبهة تحريف الكتاب المقدس وتناقض المخطوطات -->
+    <section id="reader-manuscripts" class="reader" aria-live="polite">
+      <header class="page-head">
+        <h1>1. شبهة تحريف الكتاب المقدس وتناقض المخطوطات</h1>
+        <p>نقد نصي • المخطوطات والتوثيق العلمي</p>
+      </header>
+
       <article class="reader-card">
-        <h2>1. شبهة تحريف الكتاب المقدس وتناقض المخطوطات</h2>
-        <div class="box doubt">
-          <h3>الشبهة المطروحة</h3>
-          <p>كيف يمكن الاعتماد على الكتاب المقدس ككلمة الله بينما توجد آلاف الاختلافات والنسخ المتباينة بين المخطوطات القديمة والنسخ الأصلية المكتوبة بخط يد الرسل؟</p>
-        </div>
-        <div class="box">
-          <h3>الرد والتفنيد العلمي</h3>
-          <ul>
-            <li>كثرة المخطوطات عنصر قوة وتوثيق، لأن المقارنة بينها تتيح رصد الفروق الطفيفة واستعادة النص بدقة عالية.</li>
-            <li>غالبية الفروق النصية في المخطوطات هي اختلافات إملائية أو ترتيب كلمات لا تغيّر العقائد الأساسية.</li>
-            <li>يمكنك توسيع هذا الرد بنصوصك ومصادرك الخاصة في أي وقت.</li>
-          </ul>
-        </div>
+        <h2>التفاصيل الكاملة</h2>
+        <ul>
+          <li>المبدأ الأساسي: لم تُحفَظ نصوص العهد الجديد في نسخة واحدة خاضعة لسلطة بشرية واحدة، بل انتشرت منذ القرن الأول في آلاف المخطوطات بلغات وقارات مختلفة (اليونانية، السريانية، القبطية، واللاتينية)، مما يجعل اتفاق الجميع على «تحريف» النص وتغييره أمراً مستحيلاً تاريخياً.</li>
+          <li>حقيقة «مئات الآلاف من الاختلافات»: يملك العهد الجديد أكثر من 5800 مخطوطة يونانية (إضافةً إلى آلاف الترجمات القديمة وأكثر من مليون اقتباس لآباء الكنيسة). الرقم المبالغ فيه يُحسب بتكرار عدّ الخطأ الإملائي البسيط في كل مخطوطة على حدة؛ في حين أن أكثر من 99% من هذه الفروقات هي أخطاء نسخية طفيفة (حرف إملائي، تقديم أو تأخير لفظ، أو علامات ترقيم) لا تمس المعنى ولا تؤثر على أي عقيدة مسيحية واحدة.</li>
+          <li>الأمانة العلمية في النصوص المتنازع عليها:
+            <ul>
+              <li>الفاصلة اليوحناوية (1 يوحنا 5: 7): تقرّ الكنيسة والباحثون بشفافية أن هذه العبارة لم ترد في أقدم المخطوطات اليونانية، بل دخلت لاحقاً عبر النص اللاتيني، وعقيدة الثالوث لا تعتمد عليها أصلاً لأنها ثابتة في نصوص أخرى عديدة مثل (متى 28: 19 و2 كورنثوس 13: 14).</li>
+              <li>نسبة الأناجيل: شهد آباء الكنيسة الأوائل (مثل بابياس وإيريناوس ويوستينوس الشهيد منذ القرن الثاني) بنسبة الأناجيل الأربعة إلى كتبتها المعروفين (متى، مرقس، لوقا، يوحنا) دون أي خلاف تاريخي في ذلك.</li>
+            </ul>
+          </li>
+        </ul>
       </article>
     </section>
 
+    <!-- 2. شبهة التثليث والشرك -->
     <section id="reader-trinity" class="reader" aria-live="polite">
+      <header class="page-head">
+        <h1>2. شبهة التثليث والشرك</h1>
+        <p>عقيدة • الوحدانية والأقانيم</p>
+      </header>
+
       <article class="reader-card">
-        <h2>2. شبهة التثليث والشرك</h2>
-        <div class="box doubt">
-          <h3>الشبهة المطروحة</h3>
-          <p>هل القول بالآب والابن والروح القدس يعني تعدد الآلهة أو الخروج عن التوحيد؟</p>
-        </div>
-        <div class="box">
-          <h3>الرد والتفنيد العلمي</h3>
-          <ul>
-            <li>الإيمان الأرثوذكسي يؤكد إلهًا واحدًا في الجوهر والطبيعة، متمايزًا في ثلاثة أقانيم (الآب، الابن، الروح القدس).</li>
-            <li>التمييز بين «الجوهر» و«الأقنوم» يمنع الخلط بين التوحيد العددي وتعدد الآلهة.</li>
-          </ul>
-        </div>
+        <h2>التفاصيل الكاملة</h2>
+        <ul>
+          <li>التوحيد الأرثوذكسي المطلق: تُؤمن المسيحية الأرثوذكسية بـ إله واحد فقط في الجوهر والطبيعة والمشيئة والقدرة، وليس بثلاثة آلهة. فـ «الشرك» يعني عبادة آلهة متعددة منفصلة، وهذا مرفوض تماماً في الإيمان المسيحي منذ قانون الإيمان: «نؤمن بإله واحد...».</li>
+          <li>معنى «الأقانيم الثلاثة»: الله الواحد غير المحدود هو الآب (الأصل والينبوع)، وله كلمته/عقله الأزلي المولود منه (الابن)، وروحه الحي المنبثق منه (الروح القدس). التمايز بين الأقانيم هو تمايز في الخواص والعلاقة الداخلية، مع وحدة تامة في الجوهر الإلهي الواحد.</li>
+          <li>تشبيه تقريبي لفهم الفكرة: كما أن الشمس واحدة (ذات القرص، والنور المولود منها، والحرارة المنبثقة منها) دون أن تكون ثلاث شموس، هكذا الآب والابن والروح القدس إله واحد؛ ومثله الإنسان الواحد المكوّن من جسد وعقل وروح.</li>
+          <li>الشاهد الكتابي: تجتمع الأقانيم الثلاثة في الجوهر الواحد منذ أمر المسيح نفسه: «فَاذْهَبُوا وَتَلْمِذُوا جَمِيعَ الأُمَمِ وَعَمِّدُوهُمْ بِاسْمِ الآبِ وَالابْنِ وَالرُّوحِ الْقُدُسِ» (متى 28: 19)، لاحظ أنه قال «باسم» (بالمفرد) لا «بأسماء».</li>
+        </ul>
       </article>
     </section>
 
-    <section id="reader-divinity" class="reader" aria-live="polite">
+    <!-- 3. شبهة ألوهية المسيح وصلبه -->
+    <section id="reader-divinity-crucifixion" class="reader" aria-live="polite">
+      <header class="page-head">
+        <h1>3. شبهة ألوهية المسيح وصلبه</h1>
+        <p>لاهوت وتاريخ • التجسد والفداء</p>
+      </header>
+
       <article class="reader-card">
-        <h2>3. شبهة ألوهية المسيح وصلبه</h2>
-        <div class="box doubt">
-          <h3>الشبهة المطروحة</h3>
-          <p>كيف يُجمع بين ألوهية المسيح وبين إنسانيته وآلامه على الصليب؟</p>
-        </div>
-        <div class="box">
-          <h3>الرد والتفنيد العلمي</h3>
-          <ul>
-            <li>وفق التعليم الخلقيدوني، المسيح إله كامل وإنسان كامل في أقنوم واحد بلا اختلاط ولا انفصال.</li>
-            <li>الآلام والموت والخلاص تُفهم في إطار التدبير الإلهي والتجسد لا في إطار ضعف الجوهر الإلهي.</li>
-          </ul>
-        </div>
+        <h2>أولاً: ألوهية المسيح والتجسد</h2>
+        <ul>
+          <li>لا يُؤخذ إيمان الكنيسة بألوهية المسيح من مجمع نيقية (325م) كقرار سياسي، بل مجمع نيقية ثبّت الإيمان الرسولي المتوارث منذ القرن الأول (كما يظهر في رسائل القديس إغناطيوس الأنطاكي عام 110م).</li>
+          <li>أعلن المسيح ألوهيته بوضوح من خلال أسماء الله وصفاته وأعماله: أطلق على نفسه اسم الجلالة الإلهي «قبل أن يكون إبراهيم أنا كائن» (يوحنا 8: 58)، وأعلن مساواته للآب «أنا والآب واحد» (يوحنا 10: 30)، وغفر الخطايا بسلطانه الذاتي، وقبل السجود والعبادة من التلاميذ ومن توما الذي قال له مباشرةً: «ربي وإلهي!» (يوحنا 20: 28).</li>
+          <li>أما الآيات التي تتحدث عن تواضعه أو طاعته للآب، فتعكس طبيعته البشرية الكاملة؛ فهو إله كامل وإنسان كامل في شخص واحد (العقيدة الخلقيدونية).</li>
+        </ul>
+      </article>
+
+      <article class="reader-card">
+        <h2>ثانياً: حقيقة الصلب والفداء</h2>
+        <ul>
+          <li>الواقعة التاريخية: صلب المسيح على عهد بيلاطس البنطي هو من أثبت الحقائق التاريخية في القرن الأول، ولم تقتصر شهادتها على الأناجيل، بل أكدها مؤرخون غير مسيحيين مثل الروماني تاسيتوس واليهودي يوسيفوس فلافيوس.</li>
+          <li>من الذي مات على الصليب؟ الذي مات هو أقنوم الابن المتجسد في ناسوته (بشريته) لا في لاهوته؛ لأن اللاهوت غير قابل للألم أو الموت، وظلّ متحداً بالناسوت. وبما أن المتألم هو شخص الله الكلمة المتجسد، كانت ذبيحته ذات قيمة لا نهائية تكفي لخلاص البشرية من الموت والفساد.</li>
+          <li>معنى صلاته في البستان: صلاته ليعبر عنه الكأس تُظهر حقيقة إنسانيته الكاملة (فالجسد البشري يرهب الألم)، بينما أكدت نهايتها إرادته الطوعية الكاملة في الفداء: «ولكن ليس كما أريد أنا بل كما تريد أنت» (متى 26: 39).</li>
+        </ul>
       </article>
     </section>
   </div>
@@ -318,7 +279,7 @@
 
   <script>
     const input = document.getElementById("searchInput");
-    const rows = Array.from(document.querySelectorAll(".item-row"));
+    const rows = Array.from(document.querySelectorAll(".topic-row"));
     const listView = document.getElementById("listView");
     const readers = Array.from(document.querySelectorAll(".reader"));
     const backToListBtn = document.getElementById("backToListBtn");
@@ -331,14 +292,14 @@
       });
     });
 
-    function openReader(itemId, pushHash = true) {
-      const target = document.getElementById("reader-" + itemId);
+    function openReader(topicId, pushHash = true) {
+      const target = document.getElementById("reader-" + topicId);
       if (!target) return;
       listView.style.display = "none";
       readers.forEach((r) => r.classList.remove("active"));
       target.classList.add("active");
       backToListBtn.style.display = "inline-flex";
-      if (pushHash) history.replaceState(null, "", "#" + itemId);
+      if (pushHash) history.replaceState(null, "", "#" + topicId);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -351,7 +312,7 @@
     }
 
     rows.forEach((row) => {
-      row.addEventListener("click", () => openReader(row.dataset.item, true));
+      row.addEventListener("click", () => openReader(row.dataset.topic, true));
     });
     backToListBtn.addEventListener("click", closeReader);
 
