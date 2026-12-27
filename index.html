@@ -15,7 +15,7 @@
       --surface-2: #18253d;
       --border: #2a3c5e;
       --text: #f1f5f9;
-      --muted: #9fb0c8;
+      --muted: #b3c2d6;
       --gold: #d4af37;
       --gold-soft: rgba(212, 175, 55, 0.14);
     }
@@ -25,370 +25,500 @@
 
     body {
       margin: 0;
+      min-height: 100vh;
       font-family: "Cairo", sans-serif;
       background:
         radial-gradient(circle at top, rgba(212, 175, 55, 0.12), transparent 45%),
         linear-gradient(180deg, #09152b 0%, var(--bg) 55%, #070d18 100%);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.8;
       overflow-x: hidden;
     }
 
-    .container { width: min(1120px, 92%); margin: 0 auto; }
+    .container { width: min(1080px, 92%); margin: 0 auto; }
 
-    .prayer-banner {
-      background: linear-gradient(90deg, rgba(212, 175, 55, 0.12), rgba(24, 52, 98, 0.45), rgba(212, 175, 55, 0.12));
-      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
-      padding: 8px 14px;
-      text-align: center;
-      font-size: 0.9rem;
-      color: #f6e29c;
-    }
-
-    header {
+    /* الشريط العلوي */
+    .navbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(9, 18, 34, 0.88);
+      z-index: 100;
+      background: rgba(11, 18, 32, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
 
-    .header-inner {
+    .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
-      flex-wrap: wrap;
+      gap: 14px;
+      padding: 12px 0;
+      position: relative;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      text-decoration: none;
+      color: var(--gold);
       font-family: "Amiri", serif;
       font-size: 1.35rem;
-      color: var(--gold);
-      text-decoration: none;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .brand-cross {
-      width: 18px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.45);
       color: var(--gold);
-      flex-shrink: 0;
-      filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.35));
+      font-size: 1.1rem;
+      line-height: 1;
     }
 
-    .brand-cross svg, .hero-cross svg { width: 100%; height: 100%; display: block; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
 
-    nav { display: flex; gap: 10px; flex-wrap: wrap; }
-
-    nav a {
-      color: var(--text);
+    .nav-links a {
+      color: var(--muted);
       text-decoration: none;
-      font-size: 0.92rem;
-      padding: 6px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 11px;
       border-radius: 999px;
-      border: 1px solid transparent;
       transition: 0.2s ease;
     }
 
-    nav a:hover {
-      border-color: var(--border);
+    .nav-links a:hover {
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
       background: var(--surface);
       color: var(--gold);
+      font-size: 1.35rem;
+      cursor: pointer;
+      font-family: inherit;
     }
 
+    @media (max-width: 860px) {
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 12px;
+        background: #0d1628;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        margin-top: 8px;
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a {
+        padding: 10px 14px;
+        border-radius: 10px;
+        color: var(--text);
+      }
+    }
+
+    /* البطاقة الترحيبية */
     .hero {
       text-align: center;
-      padding: 56px 20px 44px;
-      margin: 28px 0 36px;
+      margin: 34px 0 22px;
+      padding: 36px 24px;
       border-radius: 22px;
-      background: linear-gradient(180deg, rgba(24, 52, 98, 0.55), rgba(17, 27, 46, 0.85));
-      border: 1px solid var(--border);
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 4px 14px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      color: var(--gold);
-      font-size: 0.85rem;
-      margin-bottom: 14px;
+      background: linear-gradient(180deg, rgba(17, 27, 46, 0.92), rgba(24, 37, 61, 0.85));
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
     }
 
     .hero-cross {
-      width: 34px;
-      height: 44px;
-      margin: 0 auto 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.45);
       color: var(--gold);
-      filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.4));
+      font-size: 1.65rem;
+      margin-bottom: 12px;
     }
 
     .hero h1 {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       font-family: "Amiri", serif;
-      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-size: clamp(2rem, 4.6vw, 3rem);
       color: var(--gold);
     }
 
-    .hero p { margin: 0 auto 24px; max-width: 650px; color: var(--muted); }
+    .hero p {
+      margin: 0 auto;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
 
-    .search-box { max-width: 520px; margin: 0 auto; }
+    /* شريط البحث المباشر */
+    .search-wrap {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      position: relative;
+    }
 
-    .search-box input {
+    .search-wrap input {
       width: 100%;
-      padding: 13px 18px;
-      border-radius: 14px;
+      padding: 14px 20px;
+      border-radius: 15px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
       font-size: 0.98rem;
       outline: none;
+      transition: 0.2s ease;
     }
 
-    .search-box input:focus {
+    .search-wrap input:focus {
       border-color: var(--gold);
       box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
     }
 
-    section { margin-bottom: 42px; }
+    .search-results {
+      display: none;
+      margin-top: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
 
-    .section-head {
+    .search-results.active { display: block; }
+
+    .search-result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      text-decoration: none;
+      color: var(--text);
+      border-bottom: 1px solid rgba(42, 60, 94, 0.55);
+      transition: 0.18s ease;
+    }
+
+    .search-result-item:last-child { border-bottom: none; }
+    .search-result-item:hover { background: var(--gold-soft); }
+
+    .search-result-item small {
+      color: var(--gold);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .search-empty {
+      padding: 14px 16px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    /* مختارات اليوم / أُضيف حديثاً */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .highlight-box {
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(17, 27, 46, 0.95), rgba(24, 37, 61, 0.9));
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .highlight-label {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--gold-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .highlight-box blockquote {
+      margin: 0 0 8px;
+      font-family: "Amiri", serif;
+      font-size: 1.18rem;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .highlight-box cite {
+      color: var(--muted);
+      font-style: normal;
+      font-size: 0.88rem;
+    }
+
+    .recent-link {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-      margin-bottom: 18px;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-top: 8px;
+      border-radius: 12px;
+      background: rgba(11, 18, 32, 0.55);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.93rem;
+      transition: 0.2s ease;
     }
 
-    .section-head h2 {
-      margin: 0;
-      font-family: "Amiri", serif;
-      font-size: 1.65rem;
+    .recent-link:hover {
+      border-color: var(--gold);
       color: var(--gold);
+    }
+
+    /* شبكة الأقسام */
+    .section-title {
+      margin: 10px 0 18px;
+      font-family: "Amiri", serif;
+      color: var(--gold);
+      font-size: 1.55rem;
     }
 
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 18px;
+      margin-bottom: 44px;
     }
 
     .card {
-      background: linear-gradient(180deg, var(--surface), var(--surface-2));
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
       display: flex;
       flex-direction: column;
+      gap: 10px;
+      padding: 22px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text);
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .card:hover { transform: translateY(-3px); border-color: rgba(212, 175, 55, 0.55); }
-
-    .card-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-
-    .tag {
-      align-self: flex-start;
-      font-size: 0.78rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      color: var(--gold);
-      border: 1px solid rgba(212, 175, 55, 0.28);
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
     }
 
-    .card h3 { margin: 0; font-size: 1.15rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; flex: 1; }
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-    .btn {
-      display: inline-block;
-      text-align: center;
-      margin-top: 8px;
-      padding: 9px 14px;
-      border-radius: 10px;
-      background: var(--gold);
-      color: #0b1220;
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--gold);
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .card-more {
+      margin-top: auto;
+      padding-top: 6px;
+      color: var(--gold);
       font-weight: 700;
-      text-decoration: none;
       font-size: 0.9rem;
     }
-
-    .btn:hover { filter: brightness(1.06); }
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 24px 0;
+      padding: 22px 0;
       text-align: center;
       color: var(--muted);
       font-size: 0.9rem;
-      margin-top: 40px;
     }
   </style>
 </head>
 <body>
-  <div class="prayer-banner">
-    «ثبّتوا، ولا تخافوا؛ فمسيحيّو سوريا جذورُ أرضٍ لا تُقلع، والربُّ معكم في كل زمان.»
-  </div>
-
-  <header>
-    <div class="container header-inner">
-      <a class="brand" href="#top">
-        <span class="brand-cross" aria-hidden="true">
-          <svg viewBox="0 0 64 80" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M32 8V72"/>
-            <path d="M14 28H50"/>
-          </svg>
-        </span>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-cross" aria-hidden="true">✝</span>
         <span>منارة الشرق الأرثوذكسية</span>
       </a>
-      <nav>
-        <a href="#fathers">الآباء</a>
-        <a href="#liturgy">الليتورجيا</a>
-        <a href="#prayers-section">قسم الصلوات</a>
-        <a href="#churches-section">الكنائس المسيحية</a>
-        <a href="#saints">قصص القديسين</a>
-        <a href="#articles">المقالات</a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="fathers.html">الآباء</a>
+        <a href="liturgy.html">الليتورجيا</a>
+        <a href="prayers.html">الصلوات</a>
+        <a href="saints.html">القديسون</a>
+        <a href="articles.html">المقالات</a>
+        <a href="churches.html">الكنائس</a>
         <a href="hymns.html">التراتيل</a>
-        <a href="apologetics.html">الرد على الشبهات</a>
+        <a href="apologetics.html">الشبهات</a>
       </nav>
     </div>
   </header>
 
-  <main id="top" class="container">
+  <main class="container">
     <section class="hero">
-      <div class="badge">مكتبة رقمية مفتوحة</div>
-      <div class="hero-cross" aria-hidden="true">
-        <svg viewBox="0 0 64 80" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M32 8V72"/>
-          <path d="M14 28H50"/>
-        </svg>
-      </div>
+      <div class="hero-cross" aria-hidden="true">✝</div>
       <h1>منارة الشرق الأرثوذكسية</h1>
-      <p>منصة رقمية لتنظيم الكتب الآبائية، النصوص الليتورجية، الصلوات، معلومات عن الكنائس المسيحية، قصص القديسين، المقالات، التراتيل، والرد على الشبهات.</p>
-      <div class="search-box">
-        <input id="searchInput" type="search" placeholder="ابحث عن صلاة، كنيسة، قديس، ترتيلة، شبهة، أو مقال...">
-      </div>
+      <p>مكتبة رقمية أرثوذكسية تجمع أقوال الآباء، الليتورجيا، الصلوات، سير القديسين، الدراسات التاريخية، التراتيل، والرد على الشبهات في واجهة هادئة ومنظمة.</p>
     </section>
 
-    <section id="fathers">
-      <div class="section-head"><h2>قسم الآباء</h2></div>
-      <div class="grid">
-        <article class="card" data-title="مختارات وسير آبائية">
-          <div class="card-body">
-            <span class="tag">الآباء</span>
-            <h3>مختارات وسير آبائية</h3>
-            <p>مدخل إلى كتابات آباء الكنيسة ومواضيعهم الروحية واللاهوتية.</p>
-            <a class="btn" href="#fathers">استعراض القسم</a>
-          </div>
-        </article>
-      </div>
+    <section class="search-wrap" aria-label="البحث في المكتبة">
+      <input id="globalSearch" type="search" placeholder="ابحث في الآباء، الصلوات، المقالات، الكنائس، أو الردود...">
+      <div class="search-results" id="searchResults" aria-live="polite"></div>
     </section>
 
-    <section id="liturgy">
-      <div class="section-head"><h2>قسم الليتورجيا</h2></div>
-      <div class="grid">
-        <article class="card" data-title="نصوص وصلوات ليتورجية">
-          <div class="card-body">
-            <span class="tag">الليتورجيا</span>
-            <h3>نصوص وصلوات ليتورجية</h3>
-            <p>ترتيب الصلوات والخدم الكنسية وشروحاتها المختصرة.</p>
-            <a class="btn" href="liturgy.html">استعراض القسم</a>
-          </div>
-        </article>
-      </div>
+    <section class="highlights" aria-label="مختارات اليوم وأُضيف حديثاً">
+      <article class="highlight-box">
+        <span class="highlight-label">✦ قول اليوم للآباء</span>
+        <blockquote>«إن الصمت مع الصلاة يصون النفس ويجمع الفكر في محبة الله.»</blockquote>
+        <cite>— من تراث الآباء القديسين</cite>
+      </article>
+
+      <article class="highlight-box">
+        <span class="highlight-label">✦ أُضيف حديثاً</span>
+        <a class="recent-link" href="articles.html#turin-shroud">
+          <span>كفن تورينو: التاريخ، العلم، واللغز المستمر</span>
+          <span>← قراءة</span>
+        </a>
+        <a class="recent-link" href="churches.html#guide">
+          <span>دليل الكنائس المسيحية والانقسامات التاريخية</span>
+          <span>← قراءة</span>
+        </a>
+      </article>
     </section>
 
-    <section id="prayers-section">
-      <div class="section-head"><h2>قسم الصلوات</h2></div>
-      <div class="grid">
-        <article class="card" data-title="قسم الصلوات المسيحية اليومية والكنسية">
-          <div class="card-body">
-            <span class="tag">صلوات</span>
-            <h3>الصلوات المسيحية اليومية والكنسية</h3>
-            <p>صلوات الصباح والمساء، الصلاة الربانية، صلاة يسوع، وطلبات الشكر والتوبة.</p>
-            <a class="btn" href="prayers.html">استعراض الصلوات</a>
-          </div>
-        </article>
-      </div>
-    </section>
+    <h2 class="section-title">أقسام المكتبة</h2>
+    <section class="grid" id="sectionsGrid">
+      <a class="card" href="fathers.html">
+        <div class="card-head">
+          <span class="card-icon" aria-hidden="true">📜</span>
+          <h3>أقوال الآباء</h3>
+        </div>
+        <p>مقتطفات وتعاليم روحية ولاهوتية من تراث آباء الكنيسة الأرثوذكسية.</p>
+        <span class="card-more">← دخول القسم</span>
+      </a>
 
-    <section id="churches-section">
-      <div class="section-head"><h2>معلومات عن الكنائس المسيحية</h2></div>
-      <div class="grid">
-        <article class="card" data-title="معلومات عن الكنائس المسيحية وتاريخها">
-          <div class="card-body">
-            <span class="tag">تاريخ الكنائس</span>
-            <h3>معلومات عن الكنائس المسيحية</h3>
-            <p>تعريف موجز بالتقاليد الكنسية الشرقية والغربية، المجامع، والحضور التاريخي في المشرق.</p>
-            <a class="btn" href="churches.html">استعراض المعلومات</a>
-          </div>
-        </article>
-      </div>
-    </section>
+      <a class="card" href="liturgy.html">
+        <div class="card-head">
+          <span class="card-icon" aria-hidden="true">🕯️</span>
+          <h3>الليتورجيا</h3>
+        </div>
+        <p>نصوص وشروحات القداس الإلهي والصلوات الطقسية البيزنطية.</p>
+        <span class="card-more">← دخول القسم</span>
+      </a>
 
-    <section id="saints">
-      <div class="section-head"><h2>قصص القديسين</h2></div>
-      <div class="grid">
-        <article class="card" data-title="قصص القديسين وسيرهم">
-          <div class="card-body">
-            <span class="tag">قصص القديسين</span>
-            <h3>قصص القديسين وسيرهم</h3>
-            <p>سير مختارة مرتبة بالأسماء لقراءة مباشرة بدون PDF.</p>
-            <a class="btn" href="saints.html">استعراض القسم</a>
-          </div>
-        </article>
-      </div>
-    </section>
+      <a class="card" href="prayers.html">
+        <div class="card-head">
+          <span class="card-icon" aria-hidden="true">🙏</span>
+          <h3>الصلوات</h3>
+        </div>
+        <p>صلوات يومية ومختارة للقراءة والتأمل الروحي.</p>
+        <span class="card-more">← دخول القسم</span>
+      </a>
 
-    <section id="articles">
-      <div class="section-head"><h2>المقالات والدراسات</h2></div>
-      <div class="grid">
-        <article class="card" data-title="دراسات ومقالات">
-          <div class="card-body">
-            <span class="tag">مقالات</span>
-            <h3>دراسات ومقالات</h3>
-            <p>مقالات دورية قابلة للتوسع وربطها بصفحات مستقلة داخل المكتبة.</p>
-            <a class="btn" href="articles.html">قراءة المقالات</a>
-          </div>
-        </article>
-      </div>
-    </section>
+      <a class="card" href="saints.html">
+        <div class="card-head">
+          <span class="card-icon" aria-hidden="true">✦</span>
+          <h3>قصص القديسين</h3>
+        </div>
+        <p>سير مختارة مرتبة بالأسماء للقراءة المباشرة بدون ملفات PDF</p>
+        <span class="card-more">← دخول القسم</span>
+      </a>
 
-    <section id="hymns-section">
-      <div class="section-head"><h2>قسم التراتيل</h2></div>
-      <div class="grid">
-        <article class="card" data-title="التراتيل والألحان الكنسية">
-          <div class="card-body">
-            <span class="tag">تراتيل (فيديو)</span>
-            <h3>التراتيل والألحان الكنسية</h3>
-            <p>تراتيل عربية وبيزنطية مدمجة من يوتيوب مع النصوص الكنسية.</p>
-            <a class="btn" href="hymns.html">استعراض التراتيل</a>
-          </div>
-        </article>
-      </div>
-    </section>
+      <a class="card" href="articles.html">
+        <div class="card-head">
+          <span class="card-icon" aria-hidden="true">📖</span>
+          <h3>المقالات</h3>
+        </div>
+        <p>مقالات ودراسات دورية معمّقة في الإيمان والتاريخ والواقع المسيحي</p>
+        <span class="card-more">← دخول القسم</span>
+      </a>
 
-    <section id="apologetics-section">
-      <div class="section-head"><h2>الرد على الشبهات</h2></div>
-      <div class="grid">
-        <article class="card" data-title="الرد على الشبهات اللاهوتية والتاريخية">
-          <div class="card-body">
-            <span class="tag">دفاعيات</span>
-            <h3>الرد على الشبهات اللاهوتية والتاريخية</h3>
-            <p>دراسات وردود موثقة حول الكتاب المقدس، العقيدة، والتاريخ الكنسي.</p>
-            <a class="btn" href="apologetics.html">تصفح الردود</a>
-          </div>
-        </article>
-      </div>
+      <a class="card" href="churches.html">
+        <div class="card-head">
+          <span class="card-icon" aria-hidden="true">⛪</span>
+          <h3>الكنائس</h3>
+        </div>
+        <p>دليل الكنائس المسيحية والانقسامات التاريخية ومقارنات شاملة.</p>
+        <span class="card-more">← دخول القسم</span>
+      </a>
+
+      <a class="card" href="hymns.html">
+        <div class="card-head">
+          <span class="card-icon" aria-hidden="true">🎵</span>
+          <h3>التراتيل</h3>
+        </div>
+        <p>تراتيل وألحان بيزنطية وكنسية مختارة للاستماع المباشر.</p>
+        <span class="card-more">← دخول القسم</span>
+      </a>
+
+      <a class="card" href="apologetics.html">
+        <div class="card-head">
+          <span class="card-icon" aria-hidden="true">🛡️</span>
+          <h3>الرد على الشبهات</h3>
+        </div>
+        <p>قائمة بالشبهات اللاهوتية والتاريخية مع الرد والتفنيد العلمي.</p>
+        <span class="card-more">← دخول القسم</span>
+      </a>
     </section>
   </main>
 
@@ -397,14 +527,71 @@
   </footer>
 
   <script>
-    const input = document.getElementById("searchInput");
-    const cards = Array.from(document.querySelectorAll(".card"));
-    input.addEventListener("input", () => {
-      const q = input.value.trim().toLowerCase();
-      cards.forEach((card) => {
-        const text = (card.dataset.title + " " + card.innerText).toLowerCase();
-        card.style.display = text.includes(q) ? "" : "none";
+    // قائمة الموبايل المنسدلة
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
       });
+    });
+
+    // فهرس البحث المباشر
+    const searchIndex = [
+      { title: "أقوال الآباء", category: "الآباء", url: "fathers.html", keywords: "اباء تعاليم روحية لاهوت" },
+      { title: "الليتورجيا والقداس الإلهي", category: "الليتورجيا", url: "liturgy.html", keywords: "قداس طقس بيزنطي يوحنا الذهبي الفم" },
+      { title: "الصلوات", category: "الصلوات", url: "prayers.html", keywords: "صلاة يومية تأمل" },
+      { title: "قصص القديسين", category: "القديسون", url: "saints.html", keywords: "سير قديسين شهداء" },
+      { title: "كفن تورينو: التاريخ، العلم، واللغز المستمر", category: "المقالات", url: "articles.html#turin-shroud", keywords: "كفن تورينو علم تاريخ اثار" },
+      { title: "المسيحيون في سوريا بعد سقوط النظام", category: "المقالات", url: "articles.html#syria-christians", keywords: "سوريا مسيحيون الياس" },
+      { title: "دليل الكنائس المسيحية والانقسامات التاريخية", category: "الكنائس", url: "churches.html#guide", keywords: "انشقاق مجامع بنتارشيا بطريركية" },
+      { title: "دليل شامل لكنيسة الروم الأرثوذكس", category: "الكنائس", url: "churches.html#greek-orthodox", keywords: "روم ارثوذكس اسرار صوم اعياد" },
+      { title: "مقارنة شاملة بين الكاثوليكية والبروتستانتية", category: "الكنائس", url: "churches.html#catholic-vs-protestant", keywords: "كاثوليك بروتستانت بابا لوثر" },
+      { title: "التراتيل والألحان الكنسية", category: "التراتيل", url: "hymns.html", keywords: "ترتيل لحن يوتيوب" },
+      { title: "شبهة تحريف الكتاب المقدس وتناقض المخطوطات", category: "الشبهات", url: "apologetics.html#corruption", keywords: "تحريف مخطوطات كتاب مقدس رد" },
+      { title: "شبهة التثليث والشرك", category: "الشبهات", url: "apologetics.html#trinity", keywords: "تثليث ثالوث اقانيم جوهر رد" },
+      { title: "شبهة ألوهية المسيح وصلبه", category: "الشبهات", url: "apologetics.html#divinity", keywords: "الوهية المسيح صلب تجسد رد" }
+    ];
+
+    const globalSearch = document.getElementById("globalSearch");
+    const searchResults = document.getElementById("searchResults");
+
+    globalSearch.addEventListener("input", () => {
+      const q = globalSearch.value.trim().toLowerCase();
+      if (!q) {
+        searchResults.classList.remove("active");
+        searchResults.innerHTML = "";
+        return;
+      }
+
+      const matches = searchIndex.filter((item) =>
+        (item.title + " " + item.category + " " + item.keywords).toLowerCase().includes(q)
+      );
+
+      searchResults.classList.add("active");
+      if (!matches.length) {
+        searchResults.innerHTML = '<div class="search-empty">لا توجد نتائج مطابقة لبحثك.</div>';
+        return;
+      }
+
+      searchResults.innerHTML = matches
+        .map(
+          (item) => `
+          <a class="search-result-item" href="${item.url}">
+            <span>${item.title}</span>
+            <small>${item.category} ←</small>
+          </a>`
+        )
+        .join("");
     });
   </script>
 </body>
