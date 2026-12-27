@@ -119,11 +119,7 @@
 
     .saint-row:hover { transform: translateY(-2px); border-color: var(--gold); }
 
-    .saint-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .saint-left { display: flex; align-items: center; gap: 14px; }
 
     .saint-thumb {
       width: 56px;
@@ -132,6 +128,21 @@
       object-fit: cover;
       border: 1px solid rgba(212, 175, 55, 0.45);
       background: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .saint-icon-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: var(--gold);
+      font-family: "Amiri", serif;
+      font-size: 1.4rem;
       flex-shrink: 0;
     }
 
@@ -221,10 +232,21 @@
 
         <button class="saint-row" type="button" data-saint="peter" data-title="سيرة حياة القديس بطرس الرسول رئيس الرسل سمعان بن يونا">
           <div class="saint-left">
-            <img class="saint-thumb" src="IMG_c1090a10-0097-4a85-86dc-03fc7ee0940b.jpg" alt="أيقونة القديس بطرس الرسول">
+            <img class="saint-thumb" src="IMG_c1090a10-0097-4a85-86dc-03fc7ee0940b%20(1).jpg" alt="أيقونة القديس بطرس الرسول">
             <div class="saint-info">
               <h2>سيرة حياة القديس بطرس الرسول (رئيس الرسل)</h2>
               <span>سيرة حياة • النشأة، التوبة، الكرازة، الاستشهاد، والتكريم الأرثوذكسي</span>
+            </div>
+          </div>
+          <span class="read-link">← قراءة</span>
+        </button>
+
+        <button class="saint-row" type="button" data-saint="chrysostom" data-title="القديس يوحنا ذهبي الفم بطريرك القسطنطينية">
+          <div class="saint-left">
+            <span class="saint-icon-badge" aria-hidden="true">✝</span>
+            <div class="saint-info">
+              <h2>القديس يوحنا ذهبي الفم (347–407م)</h2>
+              <span>ملخص تعريفي • النشأة في أنطاكية، الوعظ، البطريركية، المنفى، والإرث الليتورجي</span>
             </div>
           </div>
           <span class="read-link">← قراءة</span>
@@ -323,7 +345,7 @@
       </header>
 
       <div class="saint-hero-img">
-        <img src="IMG_c1090a10-0097-4a85-86dc-03fc7ee0940b.jpg" alt="القديس بطرس الرسول">
+        <img src="IMG_c1090a10-0097-4a85-86dc-03fc7ee0940b%20(1).jpg" alt="القديس بطرس الرسول">
       </div>
 
       <article class="reader-card">
@@ -373,6 +395,17 @@
         <h2>سادساً: تكريمه في الكنيسة الأرثوذكسية</h2>
         <p>تُكرّم الكنيسة الأرثوذكسية القديس بطرس بلقب «الهامة في الرسل» و«رئيس الرسل»، وتُعيّد له مع القديس بولس الرسول في 29 يونيو (عيد الرسولين بطرس وبولس)، وتعتبره رمزاً للتوبة الصادقة، والاعتراف المستقيم، والشجاعة في الشهادة للإيمان حتى الدم.</p>
         <p>المصادر: الكتاب المقدس (الأناجيل الأربعة، سفر أعمال الرسل، رسالتا بطرس الأولى والثانية)، تاريخ الكنيسة ليوسابيوس القيصري (الكتاب 2: 14–25، 3: 1)، السنكسار الكنسي الأرثوذكسي (29 يونيو)، ومؤلفات آباء الكنيسة (القديس إيريناوس «ضد الهراطقة»، والقديس يوحنا ذهبي الفم «تفسير أعمال الرسل»).</p>
+      </article>
+    </section>
+
+    <section id="reader-chrysostom" class="reader" aria-live="polite">
+      <header class="page-head">
+        <h1>القديس يوحنا ذهبي الفم (347–407م)</h1>
+        <p>ملخص تعريفي بحياته ورسالته الرعوية والليتورجية[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span).</p>
+      </header>
+      <article class="reader-card">
+        <h2>نبذة عامة</h2>
+        <p>نشأ في أنطاكية وتلقى تعليماً بلاغياً رفيعاً قبل أن يتجه إلى الحياة النسكية والخدمة الكهنوتية، ثم تولّى كرسي القسطنطينية واشتهر بجرأته في الدفاع عن الفقراء والإصلاح الكنسي[span_2](start_span)[span_2](end_span)[span_3](start_span)[span_3](end_span)[span_4](start_span)[span_4](end_span). واجه النفي والاضطهاد بسبب مواقفه، وبقي أثره حاضراً في الليتورجيا الأرثوذكسية وكتاباته التفسيرية[span_5](start_span)[span_5](end_span)[span_6](start_span)[span_6](end_span).</p>
       </article>
     </section>
   </div>
