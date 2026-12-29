@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="3K0qW7kmTvPIj2gy26Tc20l5be0LGi9VJCrtKUjh0t4" />
+  <meta name="description" content="منارة الشرق الأرثوذكسية: مكتبة رقمية أرثوذكسية تجمع أقوال الآباء، الليتورجيا، الصلوات، سير القديسين، التراتيل البيزنطية، والرد على الشبهات.">
+  <meta property="og:title" content="منارة الشرق الأرثوذكسية | المكتبة الرقمية">
+  <meta property="og:description" content="مقتطفات التراث الأرثوذكسي، أقوال الآباء، الليتورجيا، سير القديسين، والرد على الشبهات في واجهة هادئة ومنظمة.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eastern-orthodox-lighthouse.github.io/library/">
   <title>منارة الشرق الأرثوذكسية | المكتبة الرقمية</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M32 10V54M16 26H48' stroke='%23d4af37' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -183,6 +188,44 @@
       max-width: 680px;
       color: var(--muted);
       font-size: 1.02rem;
+    }
+
+    /* أزرار المنصات */
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-socials {
+      margin-top: 20px;
+    }
+
+    .footer-socials {
+      margin-bottom: 14px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .social-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-soft);
+      transform: translateY(-2px);
     }
 
     /* شريط البحث المباشر */
@@ -385,7 +428,7 @@
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 22px 0;
+      padding: 24px 0;
       text-align: center;
       color: var(--muted);
       font-size: 0.9rem;
@@ -420,6 +463,12 @@
       <div class="hero-cross" aria-hidden="true">✝</div>
       <h1>منارة الشرق الأرثوذكسية</h1>
       <p>مكتبة رقمية أرثوذكسية تجمع أقوال الآباء، الليتورجيا، الصلوات، سير القديسين، الدراسات التاريخية، التراتيل، والرد على الشبهات في واجهة هادئة ومنظمة.</p>
+
+      <div class="social-links hero-socials" aria-label="روابط منصاتنا">
+        <a class="social-btn" href="https://discord.gg/EUNsqRyxbR" target="_blank" rel="noopener noreferrer">💬 ديسكورد</a>
+        <a class="social-btn" href="https://www.facebook.com/share/1CDG9L1how/" target="_blank" rel="noopener noreferrer">📘 فيسبوك</a>
+        <a class="social-btn" href="https://www.tiktok.com/@orthodoxbeaconofeast?_r=1&_t=ZN-9CdLivBKQLe" target="_blank" rel="noopener noreferrer">🎵 تيك توك</a>
+      </div>
     </section>
 
     <section class="search-wrap" aria-label="البحث في المكتبة">
@@ -524,7 +573,14 @@
   </main>
 
   <footer>
-    <div class="container">منارة الشرق الأرثوذكسية — جميع الحقوق محفوظة</div>
+    <div class="container">
+      <div class="social-links footer-socials" aria-label="حساباتنا على منصات التواصل">
+        <a class="social-btn" href="https://discord.gg/EUNsqRyxbR" target="_blank" rel="noopener noreferrer">💬 ديسكورد</a>
+        <a class="social-btn" href="https://www.facebook.com/share/1CDG9L1how/" target="_blank" rel="noopener noreferrer">📘 فيسبوك</a>
+        <a class="social-btn" href="https://www.tiktok.com/@orthodoxbeaconofeast?_r=1&_t=ZN-9CdLivBKQLe" target="_blank" rel="noopener noreferrer">🎵 تيك توك</a>
+      </div>
+      <div>منارة الشرق الأرثوذكسية — جميع الحقوق محفوظة</div>
+    </div>
   </footer>
 
   <script>
