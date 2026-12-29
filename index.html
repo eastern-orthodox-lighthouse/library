@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google-site-verification" content="3K0qW7kmTvPIj2gy26Tc20l5be0LGi9VJCrtKUjh0t4" />
-  <meta name="description" content="منارة الشرق الأرثوذكسية: مكتبة رقمية أرثوذكسية تجمع أقوال الآباء، الليتورجيا، الصلوات، سير القديسين، التراتيل البيزنطية، والرد على الشبهات.">
+  <meta name="description" content="منارة الشرق الأرثوذكسية: مكتبة رقمية أرثوذكسية تجمع أقوال الآباء، الليتورجيا، الصلوات، سير القديسين، التراتيل البيزنطية، تاريخ المسيحية، والرد على الشبهات.">
   <meta property="og:title" content="منارة الشرق الأرثوذكسية | المكتبة الرقمية">
-  <meta property="og:description" content="مقتطفات التراث الأرثوذكسي، أقوال الآباء، الليتورجيا، سير القديسين، والرد على الشبهات في واجهة هادئة ومنظمة.">
+  <meta property="og:description" content="مقتطفات التراث الأرثوذكسي، أقوال الآباء، الليتورجيا، سير القديسين، تاريخ المسيحية، والرد على الشبهات في واجهة هادئة ومنظمة.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://eastern-orthodox-lighthouse.github.io/library/">
   <title>منارة الشرق الأرثوذكسية | المكتبة الرقمية</title>
@@ -292,7 +292,7 @@
       font-size: 0.92rem;
     }
 
-    /* مختارات اليوم / أُضيف حديثاً */
+    /* مختارات اليوم والتضامن */
     .highlights {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -321,9 +321,9 @@
     .highlight-box blockquote {
       margin: 0 0 8px;
       font-family: "Amiri", serif;
-      font-size: 1.18rem;
+      font-size: 1.24rem;
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.75;
     }
 
     .highlight-box cite {
@@ -332,13 +332,20 @@
       font-size: 0.88rem;
     }
 
+    .solidarity-text {
+      margin: 0 0 12px;
+      font-family: "Amiri", serif;
+      font-size: 1.15rem;
+      color: var(--text);
+      line-height: 1.75;
+    }
+
     .recent-link {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       padding: 10px 14px;
-      margin-top: 8px;
       border-radius: 12px;
       background: rgba(11, 18, 32, 0.55);
       border: 1px solid var(--border);
@@ -452,6 +459,7 @@
         <a href="saints.html">القديسون</a>
         <a href="articles.html">المقالات</a>
         <a href="churches.html">الكنائس</a>
+        <a href="history.html">تاريخ المسيحية</a>
         <a href="hymns.html">التراتيل</a>
         <a href="apologetics.html">الشبهات</a>
       </nav>
@@ -462,7 +470,7 @@
     <section class="hero">
       <div class="hero-cross" aria-hidden="true">✝</div>
       <h1>منارة الشرق الأرثوذكسية</h1>
-      <p>مكتبة رقمية أرثوذكسية تجمع أقوال الآباء، الليتورجيا، الصلوات، سير القديسين، الدراسات التاريخية، التراتيل، والرد على الشبهات في واجهة هادئة ومنظمة.</p>
+      <p>مكتبة رقمية أرثوذكسية تجمع أقوال الآباء، الليتورجيا، الصلوات، سير القديسين، الدراسات التاريخية، تاريخ المسيحية، التراتيل، والرد على الشبهات في واجهة هادئة ومنظمة.</p>
 
       <div class="social-links hero-socials" aria-label="روابط منصاتنا">
         <a class="social-btn" href="https://discord.gg/EUNsqRyxbR" target="_blank" rel="noopener noreferrer">💬 ديسكورد</a>
@@ -472,25 +480,22 @@
     </section>
 
     <section class="search-wrap" aria-label="البحث في المكتبة">
-      <input id="globalSearch" type="search" placeholder="ابحث في الآباء، الصلوات، المقالات، الكنائس، أو الردود...">
+      <input id="globalSearch" type="search" placeholder="ابحث في الآباء، الصلوات، المقالات، الكنائس، تاريخ المسيحية، أو الردود...">
       <div class="search-results" id="searchResults" aria-live="polite"></div>
     </section>
 
-    <section class="highlights" aria-label="مختارات اليوم وأُضيف حديثاً">
+    <section class="highlights" aria-label="كلمة اليوم وتضامن مع مسيحيي سوريا">
       <article class="highlight-box">
-        <span class="highlight-label">✦ قول اليوم للآباء</span>
-        <blockquote>«إن الصمت مع الصلاة يصون النفس ويجمع الفكر في محبة الله.»</blockquote>
-        <cite>— من تراث الآباء القديسين</cite>
+        <span class="highlight-label">✦ كلمة اليوم</span>
+        <blockquote>«تَعَالَوْا إِلَيَّ يَا جَمِيعَ الْمُتْعَبِينَ وَالثَّقِيلِي الأَحْمَالِ، وَأَنَا أُرِيحُكُمْ.»</blockquote>
+        <cite>— متى 11: 28</cite>
       </article>
 
       <article class="highlight-box">
-        <span class="highlight-label">✦ أُضيف حديثاً</span>
-        <a class="recent-link" href="articles.html#turin-shroud">
-          <span>كفن تورينو: التاريخ، العلم، واللغز المستمر</span>
-          <span>← قراءة</span>
-        </a>
-        <a class="recent-link" href="churches.html#guide">
-          <span>دليل الكنائس المسيحية والانقسامات التاريخية</span>
+        <span class="highlight-label">✦ صلاة وتضامن</span>
+        <p class="solidarity-text">صلواتنا وقلوبنا مع مسيحيي سوريا، حاملي شهادة الإيمان والصمود في أرض الشام العريقة.</p>
+        <a class="recent-link" href="articles.html#syria-christians">
+          <span>المسيحيون في سوريا: الواقع والشهادة</span>
           <span>← قراءة</span>
         </a>
       </article>
@@ -552,6 +557,15 @@
         <span class="card-more">← دخول القسم</span>
       </a>
 
+      <a class="card" href="history.html">
+        <div class="card-head">
+          <span class="card-icon" aria-hidden="true">🏛️</span>
+          <h3>تاريخ المسيحية</h3>
+        </div>
+        <p>محطات تاريخية، المجامع المسكونية، انتشار الإيمان، وتطور الكنيسة عبر العصور.</p>
+        <span class="card-more">← دخول القسم</span>
+      </a>
+
       <a class="card" href="hymns.html">
         <div class="card-head">
           <span class="card-icon" aria-hidden="true">🎵</span>
@@ -608,6 +622,7 @@
       { title: "الليتورجيا والقداس الإلهي", category: "الليتورجيا", url: "liturgy.html", keywords: "قداس طقس بيزنطي يوحنا الذهبي الفم" },
       { title: "الصلوات", category: "الصلوات", url: "prayers.html", keywords: "صلاة يومية تأمل" },
       { title: "قصص القديسين", category: "القديسون", url: "saints.html", keywords: "سير قديسين شهداء" },
+      { title: "تاريخ المسيحية", category: "تاريخ المسيحية", url: "history.html", keywords: "تاريخ مجامع مسكونية قسطنطين عصور كنيسة" },
       { title: "كفن تورينو: التاريخ، العلم، واللغز المستمر", category: "المقالات", url: "articles.html#turin-shroud", keywords: "كفن تورينو علم تاريخ اثار" },
       { title: "المسيحيون في سوريا بعد سقوط النظام", category: "المقالات", url: "articles.html#syria-christians", keywords: "سوريا مسيحيون الياس" },
       { title: "دليل الكنائس المسيحية والانقسامات التاريخية", category: "الكنائس", url: "churches.html#guide", keywords: "انشقاق مجامع بنتارشيا بطريركية" },
