@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="تاريخ المسيحية — منارة الشرق الأرثوذكسية: المجامع المسيحية التاريخية (المسكونية والكنسية) من مجمع أورشليم الرسولي وحتى المجمع الفاتيكاني الثاني.">
+  <meta name="description" content="تاريخ المسيحية — منارة الشرق الأرثوذكسية: دراسات تاريخية ومحطات كنسية للقراءة المباشرة.">
   <title>تاريخ المسيحية | منارة الشرق الأرثوذكسية</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M32 10V54M16 26H48' stroke='%23d4af37' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
@@ -28,196 +29,181 @@
       min-height: 100vh;
       font-family: "Cairo", sans-serif;
       background:
-        radial-gradient(circle at top, rgba(212, 175, 55, 0.12), transparent 45%),
-        linear-gradient(180deg, #09152b 0%, var(--bg) 55%, #070d18 100%);
+        radial-gradient(circle at top, rgba(212, 175, 55, 0.1), transparent 45%),
+        linear-gradient(180deg, #1b4f7a 0%, #103252 38%, var(--bg) 100%);
       color: var(--text);
       line-height: 1.85;
       overflow-x: hidden;
     }
 
-    .container { width: min(1080px, 92%); margin: 0 auto; }
+    .container { width: min(980px, 92%); margin: 0 auto; }
 
-    /* الشريط العلوي */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(11, 18, 32, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+    /* الشريط العلوي مع زر العودة */
+    .top-bar {
+      display: flex;
+      justify-content: flex-start;
+      padding: 20px 0 8px;
     }
 
-    .nav-inner {
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(11, 18, 32, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .back-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(11, 18, 32, 0.72);
+    }
+
+    /* رأس الصفحة */
+    .page-header {
+      text-align: center;
+      padding: 18px 0 26px;
+    }
+
+    .page-header h1 {
+      margin: 0 0 8px;
+      font-family: "Amiri", serif;
+      font-size: clamp(2.1rem, 4.8vw, 3.1rem);
+      color: var(--gold);
+    }
+
+    .page-header p {
+      margin: 0;
+      color: #e2e8f0;
+      font-size: 1.02rem;
+    }
+
+    /* شريط البحث */
+    .search-box {
+      max-width: 720px;
+      margin: 0 auto 28px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(11, 18, 32, 0.38);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      outline: none;
+      transition: 0.2s ease;
+    }
+
+    .search-box input::placeholder { color: rgba(255, 255, 255, 0.78); }
+
+    .search-box input:focus {
+      border-color: var(--gold);
+      background: rgba(11, 18, 32, 0.62);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+    }
+
+    /* قائمة الخيارات (Accordion) */
+    .topics-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 50px;
+    }
+
+    .topic-item {
+      border-radius: 18px;
+      background: rgba(17, 27, 46, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .topic-item:hover,
+    .topic-item.open {
+      border-color: rgba(212, 175, 55, 0.6);
+      background: rgba(11, 18, 32, 0.88);
+    }
+
+    .topic-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 20px 24px;
+      text-align: right;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 12px 0;
-      position: relative;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--gold);
-      font-family: "Amiri", serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .brand-cross {
-      width: 28px;
-      height: 28px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 8px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      color: var(--gold);
-      font-size: 1.1rem;
-      line-height: 1;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 999px;
-      transition: 0.2s ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--gold);
-      background: var(--gold-soft);
-    }
-
-    .menu-toggle {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--gold);
-      font-size: 1.35rem;
-      cursor: pointer;
+      gap: 16px;
+      color: var(--text);
       font-family: inherit;
     }
 
-    @media (max-width: 860px) {
-      .menu-toggle { display: inline-flex; }
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        right: 0;
-        left: 0;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 4px;
-        padding: 12px;
-        background: #0d1628;
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        margin-top: 8px;
-        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-      }
-      .nav-links.open { display: flex; }
-      .nav-links a {
-        padding: 10px 14px;
-        border-radius: 10px;
-        color: var(--text);
-      }
-    }
-
-    /* رأس المقال */
-    .article-hero {
-      margin: 32px 0 24px;
-      padding: 32px 26px;
-      border-radius: 22px;
-      background: linear-gradient(180deg, rgba(17, 27, 46, 0.94), rgba(24, 37, 61, 0.88));
-      border: 1px solid rgba(212, 175, 55, 0.3);
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      color: var(--gold);
-      font-size: 0.85rem;
+    .topic-info h2 {
+      margin: 0 0 4px;
+      font-size: 1.2rem;
       font-weight: 700;
-      margin-bottom: 12px;
+      color: #ffffff;
     }
 
-    .article-hero h1 {
-      margin: 0 0 10px;
-      font-family: "Amiri", serif;
-      font-size: clamp(1.85rem, 4vw, 2.75rem);
-      color: var(--gold);
-    }
-
-    .article-hero p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 1.03rem;
-    }
-
-    /* فهرس سريع داخل المقال */
-    .quick-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 26px;
-    }
-
-    .quick-nav a {
-      text-decoration: none;
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 999px;
+    .topic-info span {
+      display: inline-block;
       font-size: 0.88rem;
+      color: #cbd5e1;
       font-weight: 600;
-      transition: 0.2s ease;
     }
 
-    .quick-nav a:hover {
-      border-color: var(--gold);
-      color: var(--gold);
+    .topic-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
       background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
     }
 
-    .section-box {
-      background: linear-gradient(180deg, var(--surface), var(--surface-2));
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px;
-      margin-bottom: 28px;
+    .topic-item.open .topic-arrow {
+      transform: rotate(180deg);
     }
 
-    .section-box h2 {
-      margin: 0 0 16px;
+    /* محتوى المقال داخل الخيار */
+    .topic-content {
+      display: none;
+      padding: 0 24px 26px;
+      border-top: 1px solid rgba(42, 60, 94, 0.7);
+    }
+
+    .topic-item.open .topic-content {
+      display: block;
+    }
+
+    .intro-text {
+      margin: 18px 0 22px;
+      color: #e2e8f0;
+      font-size: 1rem;
+    }
+
+    .sub-title {
+      margin: 26px 0 14px;
       font-family: "Amiri", serif;
       color: var(--gold);
-      font-size: 1.65rem;
+      font-size: 1.5rem;
     }
 
     /* الجدول */
@@ -225,21 +211,22 @@
       overflow-x: auto;
       border-radius: 14px;
       border: 1px solid var(--border);
+      margin-bottom: 24px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 720px;
-      background: rgba(11, 18, 32, 0.72);
+      min-width: 700px;
+      background: rgba(11, 18, 32, 0.85);
     }
 
     th, td {
-      padding: 13px 15px;
+      padding: 12px 14px;
       text-align: right;
       vertical-align: top;
-      border-bottom: 1px solid rgba(42, 60, 94, 0.65);
-      font-size: 0.92rem;
+      border-bottom: 1px solid rgba(42, 60, 94, 0.6);
+      font-size: 0.9rem;
     }
 
     th {
@@ -252,24 +239,25 @@
 
     /* بطاقات التفاصيل */
     .council-card {
-      background: rgba(11, 18, 32, 0.65);
+      background: rgba(24, 37, 61, 0.55);
       border: 1px solid var(--border);
       border-right: 4px solid var(--gold);
-      border-radius: 16px;
-      padding: 20px 22px;
-      margin-bottom: 16px;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
     }
 
     .council-card h3 {
-      margin: 0 0 10px;
+      margin: 0 0 8px;
       font-family: "Amiri", serif;
       color: var(--gold);
-      font-size: 1.38rem;
+      font-size: 1.32rem;
     }
 
     .council-card p {
       margin: 0 0 8px;
       color: var(--text);
+      font-size: 0.96rem;
     }
 
     .council-card p:last-child { margin-bottom: 0; }
@@ -279,29 +267,18 @@
       font-weight: 700;
     }
 
-    .back-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 26px 0 40px;
-    }
-
-    .btn-gold {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 700;
-      color: #0b1220;
-      background: var(--gold);
+    .empty-msg {
+      display: none;
+      text-align: center;
+      padding: 24px;
+      color: #e2e8f0;
+      background: rgba(17, 27, 46, 0.55);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
     footer {
-      border-top: 1px solid var(--border);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
       padding: 22px 0;
       text-align: center;
       color: var(--muted);
@@ -310,235 +287,225 @@
   </style>
 </head>
 <body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-cross" aria-hidden="true">✝</span>
-        <span>منارة الشرق الأرثوذكسية</span>
-      </a>
-
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">☰</button>
-
-      <nav class="nav-links" id="navLinks">
-        <a href="fathers.html">الآباء</a>
-        <a href="liturgy.html">الليتورجيا</a>
-        <a href="prayers.html">الصلوات</a>
-        <a href="saints.html">القديسون</a>
-        <a href="articles.html">المقالات</a>
-        <a href="churches.html">الكنائس</a>
-        <a class="active" href="history.html">تاريخ المسيحية</a>
-        <a href="hymns.html">التراتيل</a>
-        <a href="apologetics.html">الشبهات</a>
-      </nav>
-    </div>
-  </header>
-
   <main class="container">
-    <section class="article-hero" id="councils">
-      <span class="badge">✦ خيار ضمن تاريخ المسيحية</span>
-      <h1>المجامع المسيحية التاريخية (المسكونية والكنسية)</h1>
-      <p>يرصد هذا الدليل أبرز 14 مجمعاً في تاريخ الكنيسة المسيحية، بدءاً من مجمع أورشليم الرسولي (نحو 50م) وحتى المجمع الفاتيكاني الثاني (1962-1965م)، موضحاً أسباب انعقاد كل مجمع وأهم قراراته العقائدية والتنظيمية ونتائجه التاريخية.</p>
-    </section>
-
-    <nav class="quick-nav" aria-label="التنقل داخل المقال">
-      <a href="#summary-table">جدول ملخص للمجامع التاريخية</a>
-      <a href="#details">التفاصيل التاريخية للمجامع الكنسية</a>
-    </nav>
-
-    <section class="section-box" id="summary-table">
-      <h2>جدول ملخص للمجامع التاريخية</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>م</th>
-              <th>المجمع والسنة</th>
-              <th>السبب وسياق الانعقاد</th>
-              <th>أهم القرارات والنتائج التاريخية</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td>أورشليم الرسولي (نحو 50م)</td>
-              <td>خلاف حول وجوب ختان المؤمنين من الأمم والالتزام بشريعة موسى.</td>
-              <td>عدم تحميل الأمم ثقل الشريعة، والامتناع عن نجاسات الأصنام والدم والزنا والمخنوق وفتح باب الكرازة.</td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td>نيقية الأول (325م)</td>
-              <td>ظهور الهرطقة الأريوسية وإنكار أزلية الابن ومساواته للآب.</td>
-              <td>إدانة آريوس، إقرار أن الابن مساو للآب في الجوهر، صياغة الشطر الأول من قانون الإيمان، وتوحيد الفصح.</td>
-            </tr>
-            <tr>
-              <td>3</td>
-              <td>القسطنطينية الأول (381م)</td>
-              <td>إنكار ألوهية الروح القدس من قبل مقدونيوس وبدعة أبوليناريوس.</td>
-              <td>إدانة مقدونيوس، تأكيد ألوهية الروح القدس (الرب المحيي المنبثق من الآب)، واستكمال قانون الإيمان النيقاوي.</td>
-            </tr>
-            <tr>
-              <td>4</td>
-              <td>أفسس الأول (431م)</td>
-              <td>فصل نسطور بين طبيعتي المسيح ورفضه لقب «والدة الإله».</td>
-              <td>إدانة نسطور، تثبيت لقب «ثيوتوكوس» (والدة الإله)، والتأكيد على الوحدة الأقنومية في المسيح.</td>
-            </tr>
-            <tr>
-              <td>5</td>
-              <td>خلقيدونية (451م)</td>
-              <td>بدعة أوطاخي ومحاولة التحديد النهائي لطبيعتي المسيح.</td>
-              <td>صيغة الطبيعتين بلا اختلاط ولا انفصال وحدوث انقسام الكنائس غير الخلقيدونية والخلقيدونية.</td>
-            </tr>
-            <tr>
-              <td>6</td>
-              <td>القسطنطينية الثاني (553م)</td>
-              <td>محاولة ردم الفجوة مع غير الخلقيدونيين عبر قضية "الفصول الثلاثة".</td>
-              <td>إدانة كتابات ثيودوريت وثيودور وهيباس وإعادة تثبيت قرارات أفسس بروح أرثوذكسية.</td>
-            </tr>
-            <tr>
-              <td>7</td>
-              <td>القسطنطينية الثالث (680-681م)</td>
-              <td>ظهور بدعة «المشيئة الواحدة» في المسيح.</td>
-              <td>إدانة المشيئة الواحدة، وإقرار وجود مشيئتين (وإرادتين إلهية وإنسانية) تتبعان الطبيعتين.</td>
-            </tr>
-            <tr>
-              <td>8</td>
-              <td>نيقية الثاني (787م)</td>
-              <td>اندلاع حركة تحطيم الأيقونات واعتبارها عبادة أوثان.</td>
-              <td>إدانة محطمي الأيقونات، والتمييز بين سجود التوقير والإكرام للأيقونات وسجود العبادة لله وحده.</td>
-            </tr>
-            <tr>
-              <td>9</td>
-              <td>القسطنطينية الرابع (869-879م)</td>
-              <td>الخلاف حول الكرسي البطريركي والنزاع حول إضافة «والابن».</td>
-              <td>تعميق الشرخ بين الشرق اليوناني والغرب اللاتيني والتمهيد للانشقاق الكبير عام 1054م.</td>
-            </tr>
-            <tr>
-              <td>10</td>
-              <td>اللاتران الكاثوليكية (1123-1215م)</td>
-              <td>تنظيم الشؤون الداخلية في القرون الوسطى ومواجهة الهرطقات.</td>
-              <td>إقرار عقيدة التحول الجوهري في الإفخارستيا، فرض الاعتراف والتناول السنوي، وتنظيم الرتب الكنسية.</td>
-            </tr>
-            <tr>
-              <td>11</td>
-              <td>ليون الثاني وفلورنسا (1274 / 1438م)</td>
-              <td>مساعي الأباطرة لتوحيد الكنائس طلباً للعون ضد التمدد العثماني.</td>
-              <td>توقيع وثائق اتحادية تضمنت المطهر وانبثاق الروح من الابن، لكنها رفضت شعبياً وكنائسياً في الشرق.</td>
-            </tr>
-            <tr>
-              <td>12</td>
-              <td>ترنت (1545-1563م)</td>
-              <td>اندلاع الإصلاح البروتستانتي والحاجة لإصلاح شامل داخل الكنيسة.</td>
-              <td>تثبيت الأسرار السبعة والأسفار القانونية، رفض التبرير بالإيمان وحده، وإصلاح الإدارة وتأسيس المعاهد.</td>
-            </tr>
-            <tr>
-              <td>13</td>
-              <td>الفاتيكاني الأول (1869-1870م)</td>
-              <td>مواجهة الأفكار العلمانية وتحديد مرجعية وسلطة البابا.</td>
-              <td>إعلان عقيدة «عصمة البابا» عند التحدث من الكرسي الرسولي، وتأكيد التوافق بين العقل والإيمان.</td>
-            </tr>
-            <tr>
-              <td>14</td>
-              <td>الفاتيكاني الثاني (1962-1965م)</td>
-              <td>التحديث والإنعاش الروحي لمواكبة العصر الحديث.</td>
-              <td>إجازة القداس باللغات الوطنية، تشجيع الحوار المسكوني والأديان الأخرى، وتوسيع دور العلمانيين.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="section-box" id="details">
-      <h2>التفاصيل التاريخية للمجامع الكنسية</h2>
-
-      <article class="council-card">
-        <h3>1. مجمع أورشليم الرسولي (نحو 50م)</h3>
-        <p><span class="label">السبب:</span> نشوب خلاف حاد في الكنيسة الأولى حول المؤمنين الداخلين من الأمم غير اليهودية: هل يتوجب عليهم التختن والالتزام بشريعة موسى ليخلصوا؟</p>
-        <p><span class="label">أهم القرارات:</span> عدم تحميل المؤمنين من الأمم ثقل الشريعة الموسوية أو التختن والاكتفاء بالامتناع عن نجاسات الأصنام والزنا والمخنوق والدم (أعمال الرسل 15) مع فتح باب الكرازة بحرية للأمم على يد بولس وبطرس.</p>
-      </article>
-
-      <article class="council-card">
-        <h3>2. مجمع نيقية الأول (325م) – المجمع المسكوني الأول</h3>
-        <p><span class="label">السبب:</span> انتشار الهرطقة الأريوسية بزعامة آريوس القس الإسكندري، الذي ادعى أن الابن مخلوق وليس أزلياً ولا يساوي الآب في الجوهر.</p>
-        <p><span class="label">أهم القرارات:</span> إدانة آريوس وتجريده؛ والتأكيد على أن الابن مساو للآب في الجوهر ومولود غير مخلوق، وصياغة الجزء الأول من قانون الإيمان النيقاوي حتى عبارة "وبالروح القدس"؛ وتوحيد حساب تاريخ عيد القيامة.</p>
-      </article>
-
-      <article class="council-card">
-        <h3>3. مجمع القسطنطينية الأول (381م) – المجمع المسكوني الثاني</h3>
-        <p><span class="label">السبب:</span> ظهور بدعة مقدونيوس (أسقف القسطنطينية) الذي أنكر ألوهية الروح القدس، إضافة إلى مواجهة بدعة أبوليناريوس.</p>
-        <p><span class="label">أهم القرارات:</span> إدانة مقدونيوس وتأكيد ألوهية الروح القدس بأنه الرب المحيي المنبثق من الآب، الذي مع الآب والابن يُسجد له ويمجد واستكمال النص النهائي لقانون الإيمان النيقاوي-القسطنطيني.</p>
-      </article>
-
-      <article class="council-card">
-        <h3>4. مجمع أفسس الأول (431م) – المجمع المسكوني الثالث</h3>
-        <p><span class="label">السبب:</span> نشر نسطور بطريرك القسطنطينية تعاليم تفصل بين طبيعتي المسيح وتجعل منه شخصين، ورفضه لقب «والدة الإله» للعذراء مريم.</p>
-        <p><span class="label">أهم القرارات:</span> إدانة نسطور وتجريده بقيادة القديس كيرلس الكبير، وإقرار لقب «ثيوتوكوس» (والدة الإله) رسمياً للعذراء مريم؛ والتأكيد على الوحدة الأقنومية للطبيعتين الإلهية والإنسانية في المسيح.</p>
-      </article>
-
-      <article class="council-card">
-        <h3>5. مجمع خلقيدونية (451م) - المجمع المسكوني الرابع</h3>
-        <p><span class="label">السبب:</span> معالجة بدعة أوطاخي الذي قال بذوبان الطبيعة البشرية للمسيح في الإلهية، ومحاولة صياغة تحديد نهائي لطبيعتي المسيح.</p>
-        <p><span class="label">أهم القرارات:</span> صياغة "التحديد الخلقيدوني": المسيح شخص واحد في طبيعتين متميزتين (إلهية وإنسانية) بلا اختلاط ولا تغيير ولا انقسام ولا انفصال.</p>
-        <p><span class="label">النتيجة التاريخية:</span> انقسام الكنيسة إلى كنائس غير خلقيدونية (الأرثوذكسية المشرقية: القبطية والسريانية والأرمنية) التي تمسكت بصيغة كيرلس، وكنائس خلقيدونية (روما والقسطنطينية).</p>
-      </article>
-
-      <article class="council-card">
-        <h3>6. مجمع القسطنطينية الثاني (553م) – المجمع المسكوني الخامس</h3>
-        <p><span class="label">السبب:</span> محاولة الإمبراطور يوستنيان ردم الفجوة مع غير الخلقيدونيين عبر إدانة كتابات نسطورية سابقة تعرف بـ "الفصول الثلاثة".</p>
-        <p><span class="label">أهم القرارات:</span> إدانة كتابات ثيودوريت وثيودور الموبسوستي ورسالة هيباس، والتأكيد مجدداً على قرارات مجمع أفسس وتفسير خلقيدونية بروح مجمعية أرثوذكسية.</p>
-      </article>
-
-      <article class="council-card">
-        <h3>7. مجمع القسطنطينية الثالث (680-681م) – المجمع المسكوني السادس</h3>
-        <p><span class="label">السبب:</span> ظهور بدعة "المشيئة الواحدة" التي حاولت التوفيق بالقول بأن للمسيح طبيعتين ولكن مشيئة وإرادة واحدة فقط.</p>
-        <p><span class="label">أهم القرارات:</span> إدانة بدعة المشيئة الواحدة وتأكيد أن للمسيح مشيئتين وإرادتين (إلهية وإنسانية)، حيث تخضع المشيئة الإنسانية للمشيئة الإلهية دون قسر أو إلغاء.</p>
-      </article>
-
-      <article class="council-card">
-        <h3>8. مجمع نيقية الثاني (787م) – المجمع المسكوني السابع</h3>
-        <p><span class="label">السبب:</span> اندلاع حركة "تحطيم الأيقونات" بدعوى أن إكرام الصور المقدسة يعد عبادة أوثان.</p>
-        <p><span class="label">أهم القرارات:</span> إدانة محطمي الأيقونات وتأكيد مشروعية استخدام الأيقونات والتمييز الجوهري بين سجود التوقير والإكرام الموجه للأيقونات والقديسين، وبين سجود العبادة المخصص لله وحده.</p>
-      </article>
-
-      <article class="council-card">
-        <h3>9. مجمع القسطنطينية الرابع (869-870م / 879-880م)</h3>
-        <p><span class="label">السبب:</span> الخلاف الحاد حول كرسي القسطنطينية بين فوتيوس والبابا نيقولا الأول، وبداية النزاع العقائدي حول إضافة عبارة "والابن" لقانون الإيمان.</p>
-        <p><span class="label">أهم القرارات:</span> عمّق الشرخ التنظيمي واللاهوتي بين كنيسة الشرق (اليونانية) وكنيسة الغرب (اللاتينية)، ممهداً للانشقاق الكبير عام 1054م.</p>
-      </article>
-
-      <article class="council-card">
-        <h3>10. مجامع اللاتران الكاثوليكية (1123م - 1215م)</h3>
-        <p><span class="label">السبب:</span> تنظيم الشؤون الداخلية للكنيسة الغربية في العصور الوسطى ومواجهة الحركات المنشقة.</p>
-        <p><span class="label">أهم القرارات (خاصة اللاتران الرابع 1215م):</span> إقرار عقيدة "التحول الجوهري" في سر الإفخارستيا؛ وفرض سر الاعتراف الفردي والتناول السنوي في عيد القيامة، وتنظيم الرتب الكنسية.</p>
-      </article>
-
-      <article class="council-card">
-        <h3>11. مجمع ليون الثاني (1274م) ومجمع فلورنسا (1438-1445م)</h3>
-        <p><span class="label">السبب:</span> محاولات من الأباطرة البيزنطيين لإعادة الوحدة بين الشرق والغرب سعياً لنيل مساندة عسكرية ضد التمدد العثماني.</p>
-        <p><span class="label">أهم القرارات والنتيجة:</span> توقيع وثائق اتحادية شملت قبول مسائل مثل "المطهر" وانبثاق الروح القدس من الابن، لكن القواعد الشعبية والرهبانية في الشرق رفضوها فور إعلانها فبطلت عملياً.</p>
-      </article>
-
-      <article class="council-card">
-        <h3>12. مجمع ترنت (1545-1563م)</h3>
-        <p><span class="label">السبب:</span> تصاعد حركة الإصلاح البروتستانتي بزعامة لوثر وكالفن، وحاجة الكنيسة الكاثوليكية إلى مراجعة شاملة وإصلاح مضاد.</p>
-        <p><span class="label">أهم القرارات:</span> تثبيت الأسرار السبعة ومكانة التقليد الكنسي إلى جانب الكتاب المقدس؛ تأكيد قانونية الأسفار القانونية الثانية، رفض مبدأ التبرير بالإيمان المجرد وتأكيد دور الأعمال؛ وتنظيم الهيكل الإداري والتعليمي.</p>
-      </article>
-
-      <article class="council-card">
-        <h3>13. المجمع الفاتيكاني الأول (1869-1870م)</h3>
-        <p><span class="label">السبب:</span> مواجهة الحركات العلمانية والفلسفات العقلانية بعد الثورة الفرنسية، وحسم طبيعة المرجعية البابوية.</p>
-        <p><span class="label">أهم القرارات:</span> إعلان عقيدة "عصمة البابا" عند التعليم بصفة رسمية ونهائية في شؤون الإيمان والأخلاق، والتأكيد على انسجام العقل السليم مع الإيمان الديني.</p>
-      </article>
-
-      <article class="council-card">
-        <h3>14. المجمع الفاتيكاني الثاني (1962-1965م)</h3>
-        <p><span class="label">السبب:</span> دعوة البابا يوحنا الثالث والعشرون للانفتاح والتجديد الروحي والتفاعل الإيجابي مع قضايا العالم المعاصر.</p>
-        <p><span class="label">أهم القرارات:</span> السماح بإقامة الطقوس والصلوات باللغات الحية المحلية، إطلاق حركة الحوار المسكوني والانفتاح الإيجابي على سائر الأديان، وتفعيل دور العلمانيين في رسالة الكنيسة.</p>
-      </article>
-    </section>
-
-    <div class="back-row">
-      <a class="btn-gold" href="index.html">← العودة إلى الصفحة الرئيسية</a>
+    <div class="top-bar">
+      <a class="back-btn" href="index.html">العودة إلى الرئيسية</a>
     </div>
+
+    <header class="page-header">
+      <h1>تاريخ المسيحية</h1>
+      <p>دراسات تاريخية ومحطات كنسية للقراءة المباشرة</p>
+    </header>
+
+    <div class="search-box">
+      <input id="historySearch" type="search" placeholder="ابحث عن مجمع أو موضوع تاريخي...">
+    </div>
+
+    <section class="topics-list" id="topicsList">
+      <!-- الخيار الأول: المجامع المسيحية التاريخية -->
+      <article class="topic-item" id="councils" data-keywords="المجامع المسيحية التاريخية المسكونية والكنسية اورشليم نيقية القسطنطينية افسس خلقيدونية ترنت الفاتيكاني">
+        <button class="topic-trigger" type="button" aria-expanded="false">
+          <div class="topic-info">
+            <h2>1. المجامع المسيحية التاريخية (المسكونية والكنسية)</h2>
+            <span>مجامع • من مجمع أورشليم الرسولي (50م) وحتى الفاتيكاني الثاني (1965م)</span>
+          </div>
+          <span class="topic-arrow" aria-hidden="true">⌄</span>
+        </button>
+
+        <div class="topic-content">
+          <p class="intro-text">يرصد هذا الدليل أبرز 14 مجمعاً في تاريخ الكنيسة المسيحية، بدءاً من مجمع أورشليم الرسولي (نحو 50م) وحتى المجمع الفاتيكاني الثاني (1962-1965م)، موضحاً أسباب انعقاد كل مجمع وأهم قراراته العقائدية والتنظيمية ونتائجه التاريخية.</p>
+
+          <h3 class="sub-title">جدول ملخص للمجامع التاريخية</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>م</th>
+                  <th>المجمع والسنة</th>
+                  <th>السبب وسياق الانعقاد</th>
+                  <th>أهم القرارات والنتائج التاريخية</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>أورشليم الرسولي (نحو 50م)</td>
+                  <td>خلاف حول وجوب ختان المؤمنين من الأمم والالتزام بشريعة موسى.</td>
+                  <td>عدم تحميل الأمم ثقل الشريعة، والامتناع عن نجاسات الأصنام والدم والزنا والمخنوق وفتح باب الكرازة.</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>نيقية الأول (325م)</td>
+                  <td>ظهور الهرطقة الأريوسية وإنكار أزلية الابن ومساواته للآب.</td>
+                  <td>إدانة آريوس، إقرار أن الابن مساو للآب في الجوهر، صياغة الشطر الأول من قانون الإيمان، وتوحيد الفصح.</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>القسطنطينية الأول (381م)</td>
+                  <td>إنكار ألوهية الروح القدس من قبل مقدونيوس وبدعة أبوليناريوس.</td>
+                  <td>إدانة مقدونيوس، تأكيد ألوهية الروح القدس (الرب المحيي المنبثق من الآب)، واستكمال قانون الإيمان النيقاوي.</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>أفسس الأول (431م)</td>
+                  <td>فصل نسطور بين طبيعتي المسيح ورفضه لقب «والدة الإله».</td>
+                  <td>إدانة نسطور، تثبيت لقب «ثيوتوكوس» (والدة الإله)، والتأكيد على الوحدة الأقنومية في المسيح.</td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td>خلقيدونية (451م)</td>
+                  <td>بدعة أوطاخي ومحاولة التحديد النهائي لطبيعتي المسيح.</td>
+                  <td>صيغة الطبيعتين بلا اختلاط ولا انفصال وحدوث انقسام الكنائس غير الخلقيدونية والخلقيدونية.</td>
+                </tr>
+                <tr>
+                  <td>6</td>
+                  <td>القسطنطينية الثاني (553م)</td>
+                  <td>محاولة ردم الفجوة مع غير الخلقيدونيين عبر قضية "الفصول الثلاثة".</td>
+                  <td>إدانة كتابات ثيودوريت وثيودور وهيباس وإعادة تثبيت قرارات أفسس بروح أرثوذكسية.</td>
+                </tr>
+                <tr>
+                  <td>7</td>
+                  <td>القسطنطينية الثالث (680-681م)</td>
+                  <td>ظهور بدعة «المشيئة الواحدة» في المسيح.</td>
+                  <td>إدانة المشيئة الواحدة، وإقرار وجود مشيئتين (وإرادتين إلهية وإنسانية) تتبعان الطبيعتين.</td>
+                </tr>
+                <tr>
+                  <td>8</td>
+                  <td>نيقية الثاني (787م)</td>
+                  <td>اندلاع حركة تحطيم الأيقونات واعتبارها عبادة أوثان.</td>
+                  <td>إدانة محطمي الأيقونات، والتمييز بين سجود التوقير والإكرام للأيقونات وسجود العبادة لله وحده.</td>
+                </tr>
+                <tr>
+                  <td>9</td>
+                  <td>القسطنطينية الرابع (869-879م)</td>
+                  <td>الخلاف حول الكرسي البطريركي والنزاع حول إضافة «والابن».</td>
+                  <td>تعميق الشرخ بين الشرق اليوناني والغرب اللاتيني والتمهيد للانشقاق الكبير عام 1054م.</td>
+                </tr>
+                <tr>
+                  <td>10</td>
+                  <td>اللاتران الكاثوليكية (1123-1215م)</td>
+                  <td>تنظيم الشؤون الداخلية في القرون الوسطى ومواجهة الهرطقات.</td>
+                  <td>إقرار عقيدة التحول الجوهري في الإفخارستيا، فرض الاعتراف والتناول السنوي، وتنظيم الرتب الكنسية.</td>
+                </tr>
+                <tr>
+                  <td>11</td>
+                  <td>ليون الثاني وفلورنسا (1274 / 1438م)</td>
+                  <td>مساعي الأباطرة لتوحيد الكنائس طلباً للعون ضد التمدد العثماني.</td>
+                  <td>توقيع وثائق اتحادية تضمنت المطهر وانبثاق الروح من الابن، لكنها رفضت شعبياً وكنائسياً في الشرق.</td>
+                </tr>
+                <tr>
+                  <td>12</td>
+                  <td>ترنت (1545-1563م)</td>
+                  <td>اندلاع الإصلاح البروتستانتي والحاجة لإصلاح شامل داخل الكنيسة.</td>
+                  <td>تثبيت الأسرار السبعة والأسفار القانونية، رفض التبرير بالإيمان وحده، وإصلاح الإدارة وتأسيس المعاهد.</td>
+                </tr>
+                <tr>
+                  <td>13</td>
+                  <td>الفاتيكاني الأول (1869-1870م)</td>
+                  <td>مواجهة الأفكار العلمانية وتحديد مرجعية وسلطة البابا.</td>
+                  <td>إعلان عقيدة «عصمة البابا» عند التحدث من الكرسي الرسولي، وتأكيد التوافق بين العقل والإيمان.</td>
+                </tr>
+                <tr>
+                  <td>14</td>
+                  <td>الفاتيكاني الثاني (1962-1965م)</td>
+                  <td>التحديث والإنعاش الروحي لمواكبة العصر الحديث.</td>
+                  <td>إجازة القداس باللغات الوطنية، تشجيع الحوار المسكوني والأديان الأخرى، وتوسيع دور العلمانيين.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub-title">التفاصيل التاريخية للمجامع الكنسية</h3>
+
+          <div class="council-card">
+            <h3>1. مجمع أورشليم الرسولي (نحو 50م)</h3>
+            <p><span class="label">السبب:</span> نشوب خلاف حاد في الكنيسة الأولى حول المؤمنين الداخلين من الأمم غير اليهودية: هل يتوجب عليهم التختن والالتزام بشريعة موسى ليخلصوا؟</p>
+            <p><span class="label">أهم القرارات:</span> عدم تحميل المؤمنين من الأمم ثقل الشريعة الموسوية أو التختن والاكتفاء بالامتناع عن نجاسات الأصنام والزنا والمخنوق والدم (أعمال الرسل 15) مع فتح باب الكرازة بحرية للأمم على يد بولس وبطرس.</p>
+          </div>
+
+          <div class="council-card">
+            <h3>2. مجمع نيقية الأول (325م) – المجمع المسكوني الأول</h3>
+            <p><span class="label">السبب:</span> انتشار الهرطقة الأريوسية بزعامة آريوس القس الإسكندري، الذي ادعى أن الابن مخلوق وليس أزلياً ولا يساوي الآب في الجوهر.</p>
+            <p><span class="label">أهم القرارات:</span> إدانة آريوس وتجريده؛ والتأكيد على أن الابن مساو للآب في الجوهر ومولود غير مخلوق، وصياغة الجزء الأول من قانون الإيمان النيقاوي حتى عبارة "وبالروح القدس"؛ وتوحيد حساب تاريخ عيد القيامة.</p>
+          </div>
+
+          <div class="council-card">
+            <h3>3. مجمع القسطنطينية الأول (381م) – المجمع المسكوني الثاني</h3>
+            <p><span class="label">السبب:</span> ظهور بدعة مقدونيوس (أسقف القسطنطينية) الذي أنكر ألوهية الروح القدس، إضافة إلى مواجهة بدعة أبوليناريوس.</p>
+            <p><span class="label">أهم القرارات:</span> إدانة مقدونيوس وتأكيد ألوهية الروح القدس بأنه الرب المحيي المنبثق من الآب، الذي مع الآب والابن يُسجد له ويمجد واستكمال النص النهائي لقانون الإيمان النيقاوي-القسطنطيني.</p>
+          </div>
+
+          <div class="council-card">
+            <h3>4. مجمع أفسس الأول (431م) – المجمع المسكوني الثالث</h3>
+            <p><span class="label">السبب:</span> نشر نسطور بطريرك القسطنطينية تعاليم تفصل بين طبيعتي المسيح وتجعل منه شخصين، ورفضه لقب «والدة الإله» للعذراء مريم.</p>
+            <p><span class="label">أهم القرارات:</span> إدانة نسطور وتجريده بقيادة القديس كيرلس الكبير، وإقرار لقب «ثيوتوكوس» (والدة الإله) رسمياً للعذراء مريم؛ والتأكيد على الوحدة الأقنومية للطبيعتين الإلهية والإنسانية في المسيح.</p>
+          </div>
+
+          <div class="council-card">
+            <h3>5. مجمع خلقيدونية (451م) - المجمع المسكوني الرابع</h3>
+            <p><span class="label">السبب:</span> معالجة بدعة أوطاخي الذي قال بذوبان الطبيعة البشرية للمسيح في الإلهية، ومحاولة صياغة تحديد نهائي لطبيعتي المسيح.</p>
+            <p><span class="label">أهم القرارات:</span> صياغة "التحديد الخلقيدوني": المسيح شخص واحد في طبيعتين متميزتين (إلهية وإنسانية) بلا اختلاط ولا تغيير ولا انقسام ولا انفصال.</p>
+            <p><span class="label">النتيجة التاريخية:</span> انقسام الكنيسة إلى كنائس غير خلقيدونية (الأرثوذكسية المشرقية: القبطية والسريانية والأرمنية) التي تمسكت بصيغة كيرلس، وكنائس خلقيدونية (روما والقسطنطينية).</p>
+          </div>
+
+          <div class="council-card">
+            <h3>6. مجمع القسطنطينية الثاني (553م) – المجمع المسكوني الخامس</h3>
+            <p><span class="label">السبب:</span> محاولة الإمبراطور يوستنيان ردم الفجوة مع غير الخلقيدونيين عبر إدانة كتابات نسطورية سابقة تعرف بـ "الفصول الثلاثة".</p>
+            <p><span class="label">أهم القرارات:</span> إدانة كتابات ثيودوريت وثيودور الموبسوستي ورسالة هيباس، والتأكيد مجدداً على قرارات مجمع أفسس وتفسير خلقيدونية بروح مجمعية أرثوذكسية.</p>
+          </div>
+
+          <div class="council-card">
+            <h3>7. مجمع القسطنطينية الثالث (680-681م) – المجمع المسكوني السادس</h3>
+            <p><span class="label">السبب:</span> ظهور بدعة "المشيئة الواحدة" التي حاولت التوفيق بالقول بأن للمسيح طبيعتين ولكن مشيئة وإرادة واحدة فقط.</p>
+            <p><span class="label">أهم القرارات:</span> إدانة بدعة المشيئة الواحدة وتأكيد أن للمسيح مشيئتين وإرادتين (إلهية وإنسانية)، حيث تخضع المشيئة الإنسانية للمشيئة الإلهية دون قسر أو إلغاء.</p>
+          </div>
+
+          <div class="council-card">
+            <h3>8. مجمع نيقية الثاني (787م) – المجمع المسكوني السابع</h3>
+            <p><span class="label">السبب:</span> اندلاع حركة "تحطيم الأيقونات" بدعوى أن إكرام الصور المقدسة يعد عبادة أوثان.</p>
+            <p><span class="label">أهم القرارات:</span> إدانة محطمي الأيقونات وتأكيد مشروعية استخدام الأيقونات والتمييز الجوهري بين سجود التوقير والإكرام الموجه للأيقونات والقديسين، وبين سجود العبادة المخصص لله وحده.</p>
+          </div>
+
+          <div class="council-card">
+            <h3>9. مجمع القسطنطينية الرابع (869-870م / 879-880م)</h3>
+            <p><span class="label">السبب:</span> الخلاف الحاد حول كرسي القسطنطينية بين فوتيوس والبابا نيقولا الأول، وبداية النزاع العقائدي حول إضافة عبارة "والابن" لقانون الإيمان.</p>
+            <p><span class="label">أهم القرارات:</span> عمّق الشرخ التنظيمي واللاهوتي بين كنيسة الشرق (اليونانية) وكنيسة الغرب (اللاتينية)، ممهداً للانشقاق الكبير عام 1054م.</p>
+          </div>
+
+          <div class="council-card">
+            <h3>10. مجامع اللاتران الكاثوليكية (1123م - 1215م)</h3>
+            <p><span class="label">السبب:</span> تنظيم الشؤون الداخلية للكنيسة الغربية في العصور الوسطى ومواجهة الحركات المنشقة.</p>
+            <p><span class="label">أهم القرارات (خاصة اللاتران الرابع 1215م):</span> إقرار عقيدة "التحول الجوهري" في سر الإفخارستيا؛ وفرض سر الاعتراف الفردي والتناول السنوي في عيد القيامة، وتنظيم الرتب الكنسية.</p>
+          </div>
+
+          <div class="council-card">
+            <h3>11. مجمع ليون الثاني (1274م) ومجمع فلورنسا (1438-1445م)</h3>
+            <p><span class="label">السبب:</span> محاولات من الأباطرة البيزنطيين لإعادة الوحدة بين الشرق والغرب سعياً لنيل مساندة عسكرية ضد التمدد العثماني.</p>
+            <p><span class="label">أهم القرارات والنتيجة:</span> توقيع وثائق اتحادية شملت قبول مسائل مثل "المطهر" وانبثاق الروح القدس من الابن، لكن القواعد الشعبية والرهبانية في الشرق رفضوها فور إعلانها فبطلت عملياً.</p>
+          </div>
+
+          <div class="council-card">
+            <h3>12. مجمع ترنت (1545-1563م)</h3>
+            <p><span class="label">السبب:</span> تصاعد حركة الإصلاح البروتستانتي بزعامة لوثر وكالفن، وحاجة الكنيسة الكاثوليكية إلى مراجعة شاملة وإصلاح مضاد.</p>
+            <p><span class="label">أهم القرارات:</span> تثبيت الأسرار السبعة ومكانة التقليد الكنسي إلى جانب الكتاب المقدس؛ تأكيد قانونية الأسفار القانونية الثانية، رفض مبدأ التبرير بالإيمان المجرد وتأكيد دور الأعمال؛ وتنظيم الهيكل الإداري والتعليمي.</p>
+          </div>
+
+          <div class="council-card">
+            <h3>13. المجمع الفاتيكاني الأول (1869-1870م)</h3>
+            <p><span class="label">السبب:</span> مواجهة الحركات العلمانية والفلسفات العقلانية بعد الثورة الفرنسية، وحسم طبيعة المرجعية البابوية.</p>
+            <p><span class="label">أهم القرارات:</span> إعلان عقيدة "عصمة البابا" عند التعليم بصفة رسمية ونهائية في شؤون الإيمان والأخلاق، والتأكيد على انسجام العقل السليم مع الإيمان الديني.</p>
+          </div>
+
+          <div class="council-card">
+            <h3>14. المجمع الفاتيكاني الثاني (1962-1965م)</h3>
+            <p><span class="label">السبب:</span> دعوة البابا يوحنا الثالث والعشرون للانفتاح والتجديد الروحي والتفاعل الإيجابي مع قضايا العالم المعاصر.</p>
+            <p><span class="label">أهم القرارات:</span> السماح بإقامة الطقوس والصلوات باللغات الحية المحلية، إطلاق حركة الحوار المسكوني والانفتاح الإيجابي على سائر الأديان، وتفعيل دور العلمانيين في رسالة الكنيسة.</p>
+          </div>
+        </div>
+      </article>
+
+      <div class="empty-msg" id="emptyMsg">لا توجد نتائج مطابقة لبحثك.</div>
+    </section>
   </main>
 
   <footer>
@@ -546,13 +513,32 @@
   </footer>
 
   <script>
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
+    // فتح وطي الخيارات
+    const topicItems = document.querySelectorAll(".topic-item");
+    topicItems.forEach((item) => {
+      const btn = item.querySelector(".topic-trigger");
+      btn.addEventListener("click", () => {
+        const isOpen = item.classList.toggle("open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+      });
+    });
 
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.textContent = isOpen ? "✕" : "☰";
+    // البحث المباشر داخل قسم التاريخ
+    const searchInput = document.getElementById("historySearch");
+    const emptyMsg = document.getElementById("emptyMsg");
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      topicItems.forEach((item) => {
+        const text = (item.dataset.keywords || "") + " " + item.innerText;
+        const match = !q || text.toLowerCase().includes(q);
+        item.style.display = match ? "" : "none";
+        if (match) visibleCount++;
+      });
+
+      emptyMsg.style.display = visibleCount ? "none" : "block";
     });
   </script>
 </body>
